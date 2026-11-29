@@ -2505,3 +2505,11 @@ body.search-is-open{overflow:hidden}
         margin-top: 0;
     }
 }
+
+
+/* Keep the search panel flush with the hero's top white edge */
+@media (min-width: 601px) {
+    .search-panel {
+        margin-top: 0 !important;
+    }
+}

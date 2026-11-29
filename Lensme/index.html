@@ -740,8 +740,13 @@
                     <button class="search-submit" type="submit" aria-label="검색어 입력"><span class="search-icon" aria-hidden="true"></span></button>
                 </form>
                 <section class="recent-searches" aria-labelledby="recent-search-title">
-                    <h2 id="recent-search-title">최근 검색어</h2>
-                    <p>검색어가 없습니다.</p>
+                    <div class="recent-search-heading">
+                        <h2 id="recent-search-title">최근 검색어</h2>
+                        <button class="recent-search-clear" type="button" hidden>전체 삭제</button>
+                    </div>
+                    <div class="recent-search-list" aria-live="polite">
+                        <p>검색어가 없습니다.</p>
+                    </div>
                 </section>
                 <section class="popular-searches" aria-labelledby="popular-search-title">
                     <h2 id="popular-search-title">인기 검색어</h2>
@@ -900,6 +905,79 @@
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && searchOverlay.classList.contains('is-open')) closeSiteSearch();
         });
+        /* 최근 검색어: 브라우저 localStorage에 최대 8개 저장 */
+        const recentSearchList = searchOverlay.querySelector('.recent-search-list');
+        const recentSearchClear = searchOverlay.querySelector('.recent-search-clear');
+        const RECENT_SEARCH_KEY = 'lensmeRecentSearches';
+        const MAX_RECENT_SEARCHES = 8;
+
+        function getRecentSearches() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(RECENT_SEARCH_KEY) || '[]');
+                return Array.isArray(saved) ? saved.filter((item) => typeof item === 'string') : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function saveRecentSearch(keyword) {
+            const next = [keyword, ...getRecentSearches().filter((item) => item !== keyword)]
+                .slice(0, MAX_RECENT_SEARCHES);
+            try {
+                localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+            } catch (error) {
+                // 브라우저 저장이 제한된 경우에도 검색 자체는 정상 진행
+            }
+            renderRecentSearches();
+        }
+
+        function renderRecentSearches() {
+            const items = getRecentSearches();
+            recentSearchList.replaceChildren();
+            recentSearchClear.hidden = items.length === 0;
+
+            if (items.length === 0) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.textContent = '검색어가 없습니다.';
+                recentSearchList.appendChild(emptyMessage);
+                return;
+            }
+
+            items.forEach((keyword) => {
+                const item = document.createElement('div');
+                item.className = 'recent-search-item';
+
+                const searchButton = document.createElement('button');
+                searchButton.type = 'button';
+                searchButton.className = 'recent-search-keyword';
+                searchButton.textContent = keyword;
+                searchButton.addEventListener('click', () => {
+                    searchInput.value = keyword;
+                    document.querySelector('.search-form').requestSubmit();
+                });
+
+                const removeButton = document.createElement('button');
+                removeButton.type = 'button';
+                removeButton.className = 'recent-search-remove';
+                removeButton.setAttribute('aria-label', keyword + ' 검색어 삭제');
+                removeButton.textContent = '×';
+                removeButton.addEventListener('click', () => {
+                    const next = getRecentSearches().filter((item) => item !== keyword);
+                    localStorage.setItem(RECENT_SEARCH_KEY, JSON.stringify(next));
+                    renderRecentSearches();
+                });
+
+                item.append(searchButton, removeButton);
+                recentSearchList.appendChild(item);
+            });
+        }
+
+        recentSearchClear.addEventListener('click', () => {
+            localStorage.removeItem(RECENT_SEARCH_KEY);
+            renderRecentSearches();
+        });
+        renderRecentSearches();
+
         searchOverlay.querySelectorAll('.popular-search-list button').forEach((button) => {
             button.addEventListener('click', () => {
                 const wasSelected = button.classList.contains('is-selected');
@@ -924,6 +1002,7 @@
                 return;
             }
 
+            saveRecentSearch(keyword);
             const normalizedKeyword = keyword.replace(/\\s+/g, '').toLowerCase();
             const seriesSearchMap = [
                 { names: ['포그베일'], series: '포그베일' },

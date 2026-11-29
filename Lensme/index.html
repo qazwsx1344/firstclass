@@ -889,10 +889,17 @@
         });
         searchOverlay.querySelectorAll('.popular-search-list button').forEach((button) => {
             button.addEventListener('click', () => {
-                searchInput.value = button.textContent.trim();
+                const wasSelected = button.classList.contains('is-selected');
                 searchOverlay.querySelectorAll('.popular-search-list button').forEach((item) => {
-                    item.classList.toggle('is-selected', item === button);
+                    item.classList.remove('is-selected');
                 });
+
+                if (wasSelected) {
+                    if (searchInput.value === button.textContent.trim()) searchInput.value = '';
+                } else {
+                    button.classList.add('is-selected');
+                    searchInput.value = button.textContent.trim();
+                }
                 searchInput.focus();
             });
         });

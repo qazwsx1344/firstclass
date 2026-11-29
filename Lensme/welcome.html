@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="렌즈미 신규 회원 혜택과 다양한 쿠폰, 픽업 예약 안내">
+<title>Welcome to LENS ME | LENS ME</title>
+<link rel="stylesheet" href="../css/default.css">
+<link rel="stylesheet" href="../font/css/pretendardvariable.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/subpage.css">
+<script src="js/subpage.js" defer></script>
+<style>
+.welcome-page{color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.welcome-hero{position:relative;display:flex;align-items:center;min-height:390px;overflow:hidden;background:radial-gradient(circle at 78% 45%,#fff 0,#f0e7fc 30%,#e4d5f8 68%,#f7f2fc 100%)}
+.welcome-hero:after{position:absolute;right:7%;bottom:-190px;width:560px;height:360px;border:1px solid rgba(172,151,220,.45);border-radius:50%;content:"";transform:rotate(-14deg)}
+.welcome-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;width:min(92%,1480px);margin:0 auto;padding:58px 0}
+.welcome-eyebrow{margin:0 0 12px;color:#8e6ac5;font-size:clamp(22px,3vw,40px);font-weight:300;letter-spacing:.04em}
+.welcome-hero h1{margin:0;color:#8156bb;font-size:clamp(42px,6vw,76px);font-weight:800;line-height:.98;letter-spacing:-.055em}
+.welcome-hero-copy>p:not(.welcome-eyebrow){margin:22px 0 26px;color:#514663;font-size:clamp(16px,1.8vw,21px);line-height:1.55}
+.welcome-primary-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#9871d1;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.welcome-primary-link:hover{background:#7863a8;transform:translateY(-2px)}
+.welcome-gift{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px}
+.welcome-gift-box{position:relative;display:flex;width:min(72%,360px);height:220px;align-items:center;justify-content:center;border:1px solid #d4b9f2;border-radius:24px;background:linear-gradient(145deg,#fff,#e8d8fa);box-shadow:0 24px 45px rgba(111,76,157,.18);transform:rotate(-5deg)}
+.welcome-gift-box:before{position:absolute;top:-1px;bottom:-1px;left:42%;width:18%;background:linear-gradient(90deg,#a77add,#d5b9f2);content:""}
+.welcome-gift-box:after{position:absolute;top:-45px;left:34%;width:32%;height:65px;border:14px solid #a77add;border-radius:50% 50% 12px 50%;content:"";transform:rotate(-24deg)}
+.welcome-gift-ribbon{position:absolute;top:-45px;right:27%;width:32%;height:65px;border:14px solid #b88ce8;border-radius:50% 50% 50% 12px;transform:rotate(24deg)}
+.welcome-ticket{position:absolute;right:0;bottom:10px;display:flex;min-width:220px;flex-direction:column;align-items:center;padding:19px 24px;border:1px solid #e3d1f5;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(90,65,120,.16);transform:rotate(7deg)}
+.welcome-ticket span{color:#9670c9;font-size:12px;font-weight:700}
+.welcome-ticket strong{color:#8759c2;font-size:38px;line-height:1.2}
+.welcome-ticket small{color:#756982;font-size:12px}
+.welcome-content{width:min(92%,1480px);margin:0 auto;padding:64px 0 90px}
+.welcome-section{margin-bottom:54px}
+.welcome-section-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.welcome-section-number{display:inline-flex;width:58px;height:36px;align-items:center;justify-content:center;border-radius:999px;background:#eee2fb;color:#9871d1;font-size:18px;font-weight:800}
+.welcome-section-head h2{margin:0;color:#292536;font-size:clamp(23px,2.6vw,32px);font-weight:650;letter-spacing:-.04em}
+.welcome-section-head p{margin:5px 0 0;color:#756d82;font-size:15px}
+.welcome-coupon-feature{display:grid;grid-template-columns:230px 1fr 190px;align-items:center;gap:24px;min-height:164px;padding:24px 34px;border:1px solid #dfcdf6;border-radius:26px;background:linear-gradient(110deg,#faf6ff,#f0e6fb)}
+.welcome-coupon-art{display:flex;align-items:center;justify-content:center;min-height:105px;color:#a77add}
+.welcome-coupon-art .ticket-icon{display:flex;width:132px;height:78px;align-items:center;justify-content:center;border:2px dashed #a77add;border-radius:14px;background:#dfccf5;font-size:38px;box-shadow:0 12px 20px rgba(112,78,153,.14);transform:rotate(-12deg)}
+.welcome-coupon-copy small{color:#8b6ab9;font-size:13px;font-weight:700}
+.welcome-coupon-copy strong{display:block;margin-top:3px;color:#895bc4;font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.05}
+.welcome-coupon-copy p{margin:7px 0 0;color:#756d82;font-size:13px}
+.welcome-coupon-feature .welcome-primary-link{justify-self:center;min-width:140px}
+.welcome-pickup-card{display:grid;grid-template-columns:1fr 1fr;min-height:220px;overflow:hidden;border:1px solid #e5d8f3;border-radius:24px;background:#f5effb}
+.welcome-pickup-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:32px 8%}
+.welcome-pickup-copy h3{margin:0 0 10px;font-size:clamp(22px,2.5vw,30px)}
+.welcome-pickup-copy p{margin:0 0 20px;color:#71677f;font-size:15px;line-height:1.6}
+.welcome-pickup-image{min-height:220px;background:#e7dff0}
+.welcome-pickup-image img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.welcome-coupon-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.welcome-coupon-card{overflow:hidden;border:1px solid #e6daf4;border-radius:22px;background:#faf7fe}
+.welcome-coupon-visual{position:relative;display:flex;min-height:160px;flex-direction:column;align-items:center;justify-content:center;margin:16px;padding:18px;border:2px dashed #d5c1ed;border-radius:15px;background:linear-gradient(145deg,#fff,#f0e6fa);text-align:center}
+.welcome-coupon-visual:before,.welcome-coupon-visual:after{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:#faf7fe;content:"";transform:translateY(-50%)}
+.welcome-coupon-visual:before{left:-11px}.welcome-coupon-visual:after{right:-11px}
+.welcome-coupon-visual span{color:#8067a8;font-size:14px;font-weight:700}
+.welcome-coupon-visual strong{margin-top:8px;color:#8e62c4;font-size:clamp(34px,4vw,48px);font-weight:800}
+.welcome-coupon-visual small{margin-top:6px;color:#81798f;font-size:12px}
+.welcome-coupon-card p{margin:0;padding:0 20px 20px;color:#625e6a;font-size:13px;line-height:1.55;text-align:center}
+.welcome-notice{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 26px;border-radius:20px;background:#f1e7fb;color:#65527f;font-size:13px}
+.welcome-notice strong{margin-right:12px;color:#7653a8}
+.welcome-notice a{flex:0 0 auto;color:#7653a8;font-weight:700;text-decoration:none}
+@media(max-width:760px){.welcome-hero-inner{grid-template-columns:1fr;gap:0;padding:48px 0 30px}.welcome-gift{min-height:210px}.welcome-gift-box{width:230px;height:150px}.welcome-ticket{right:8%;bottom:0;min-width:170px;padding:12px 16px}.welcome-ticket strong{font-size:30px}.welcome-content{padding:44px 0 64px}.welcome-section{margin-bottom:42px}.welcome-coupon-feature{grid-template-columns:100px 1fr;gap:12px;padding:20px}.welcome-coupon-feature .welcome-primary-link{grid-column:1/-1;justify-self:stretch}.welcome-coupon-art .ticket-icon{width:88px;height:62px;font-size:28px}.welcome-pickup-card{grid-template-columns:1fr}.welcome-pickup-image{order:-1;min-height:180px}.welcome-pickup-image img{min-height:180px;max-height:220px}.welcome-coupon-grid{grid-template-columns:1fr;gap:12px}.welcome-coupon-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}.welcome-coupon-visual{min-height:120px;margin:12px}.welcome-coupon-card p{padding:12px;text-align:left}.welcome-notice{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){.welcome-primary-link{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header class="site-header">
+<div class="header-inner">
+<div class="header-top">
+<div class="header-utility">
+<a class="welcome" href="welcome.html" aria-label="Welcome 혜택 페이지">welcome!</a>
+<a href="#" class="search-open-button" aria-label="검색 열기">검색</a>
+<a href="#">고객센터</a><a href="#">로그인/마이페이지</a><a href="#">장바구니</a>
+</div>
+<a class="header-logo" href="index.html" aria-label="렌즈미 홈"><img src="img/logo_new%202.svg" alt="렌즈미"></a>
+<button class="mobile-search-button" type="button" aria-label="검색 열기"><span class="search-icon" aria-hidden="true"></span></button>
+<button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span class="sr-only">메뉴 열기</span></button>
+</div>
+<nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+<div class="nav-item"><a href="#" aria-expanded="false">렌즈</a><ul class="nav-submenu"><li><a href="all.html?tab=all">전체</a></li><li><a href="all.html?tab=best">BEST/NEW</a></li><li><a href="all.html?tab=period">주기별</a></li><li><a href="all.html?tab=function">기능별</a></li><li><a href="all.html?tab=series">시리즈별</a></li></ul></div>
+<div class="nav-item nav-highlight"><a href="#" aria-expanded="false">나만의 렌즈 찾기</a><ul class="nav-submenu"><li><a href="finder.html">나만의 렌즈 찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">온라인 전용</a><ul class="nav-submenu"><li><a href="online.html">온라인 전용 렌즈</a></li><li><a href="#">온라인 전용 혜택</a></li></ul></div>
+<div class="nav-item"><a href="store.html" aria-expanded="false">매장찾기</a><ul class="nav-submenu"><li><a href="store.html">매장찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">EVENT</a><ul class="nav-submenu"><li><a href="event.html">쿠폰</a></li><li><a href="#">할인</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">브랜드</a><ul class="nav-submenu"><li><a href="brand.html">렌즈미 소개</a></li><li><a href="#">렌즈미 뉴스</a></li><li><a href="#">Dr. 렌즈미</a></li></ul></div>
+</nav>
+</div>
+</header>
+<main class="welcome-page">
+<section class="welcome-hero">
+<div class="welcome-hero-inner">
+<div class="welcome-hero-copy"><p class="welcome-eyebrow">WELCOME TO</p><h1>LENS ME!</h1><p>지금, 렌즈미와 함께하세요<br>더 특별한 혜택이 기다려요!</p><a class="welcome-primary-link" href="#welcome-benefits">신규 회원 혜택 자세히 보기　›</a></div>
+<div class="welcome-gift" aria-label="웰컴 쿠폰 선물 이미지 예시"><div class="welcome-gift-box"><span class="welcome-gift-ribbon"></span></div><div class="welcome-ticket"><span>WELCOME COUPON</span><strong>5,000원</strong><small>신규 회원 혜택 예시</small></div></div>
+</div>
+</section>
+<div class="welcome-content" id="welcome-benefits">
+<section class="welcome-section">
+<div class="welcome-section-head"><span class="welcome-section-number">01</span><div><h2>신규 회원 혜택</h2><p>지금 가입하고, 특별한 쿠폰을 받아보세요!</p></div></div>
+<div class="welcome-coupon-feature"><div class="welcome-coupon-art"><div class="ticket-icon">♥</div></div><div class="welcome-coupon-copy"><small>신규 회원 전용 쿠폰</small><strong>5,000원</strong><p>쿠폰 이미지 및 금액은 디자인 예시입니다.</p></div><a class="welcome-primary-link" href="event.html">쿠폰 혜택 보기　›</a></div>
+</section>
+<section class="welcome-section">
+<div class="welcome-section-head"><span class="welcome-section-number">02</span><div><h2>픽업 예약 안내</h2><p>원하는 상품을 더 빠르게, 픽업 예약으로 만나보세요!</p></div></div>
+<div class="welcome-pickup-card"><div class="welcome-pickup-copy"><h3>픽업 예약 서비스</h3><p>매장에서 기다리지 않고,<br>간편하게 픽업하세요!</p><a class="welcome-primary-link" href="store.html">매장 찾기　›</a></div><div class="welcome-pickup-image"><img src="img/lensme-store-interior.png" alt="렌즈미 매장 이미지 예시"></div></div>
+</section>
+<section class="welcome-section">
+<div class="welcome-section-head"><span class="welcome-section-number">03</span><div><h2>다양한 할인 쿠폰</h2><p>지금 바로 사용할 수 있는 다양한 혜택을 만나보세요!</p></div></div>
+<div class="welcome-coupon-grid">
+<article class="welcome-coupon-card"><div class="welcome-coupon-visual"><span>렌즈 구매 혜택</span><strong>1+1</strong><small>쿠폰 디자인 예시</small></div><p>렌즈 구매 시 적용되는 혜택을 소개하는 영역입니다.</p></article>
+<article class="welcome-coupon-card"><div class="welcome-coupon-visual"><span>이벤트 쿠폰</span><strong>20%</strong><small>쿠폰 디자인 예시</small></div><p>기간별 이벤트 쿠폰과 참여 방법을 안내합니다.</p></article>
+<article class="welcome-coupon-card"><div class="welcome-coupon-visual"><span>전상품 할인 쿠폰</span><strong>50%</strong><small>쿠폰 디자인 예시</small></div><p>적용 대상과 할인 조건을 확인할 수 있습니다.</p></article>
+</div>
+</section>
+<aside class="welcome-notice"><div><strong>ⓘ NOTICE</strong> 실제 쿠폰의 사용 기간과 적용 조건은 이벤트 페이지에서 확인해 주세요.</div><a href="event.html">혜택 자세히 보기　›</a></aside>
+</div>
+</main>
+</div>
+</body>
+</html>

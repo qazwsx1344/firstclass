@@ -2565,3 +2565,10 @@ body.search-is-open{overflow:hidden}
         box-sizing: border-box;
     }
 }
+
+
+/* Move the search close icon a little farther down */
+.search-panel .search-close-button {
+    top: auto !important;
+    bottom: -6px !important;
+}

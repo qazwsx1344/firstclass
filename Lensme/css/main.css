@@ -2458,3 +2458,33 @@ body.search-is-open{overflow:hidden}
     .search-close-button { top: 88px; right: 14px; }
     .popular-search-list button { min-height: 36px; }
 }
+
+
+/* Align search panel to the actual header bottom, including nav/submenu states */
+@media (min-width: 601px) {
+    .search-overlay {
+        top: var(--search-overlay-top, 114px) !important;
+        inset-inline: 0;
+        bottom: 0;
+    }
+}
+/* Keep close control at the bottom edge of the search panel */
+.search-close-button {
+    top: auto !important;
+    right: 20px;
+    bottom: 18px;
+}
+@media (max-width: 1024px) {
+    .search-close-button {
+        top: auto !important;
+        right: 16px;
+        bottom: 18px;
+    }
+}
+@media (max-width: 600px) {
+    .search-close-button {
+        top: auto !important;
+        right: 16px;
+        bottom: 18px;
+    }
+}

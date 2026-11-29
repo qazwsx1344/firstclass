@@ -732,6 +732,7 @@
     <div class="search-overlay" id="site-search" aria-hidden="true">
         <div class="search-overlay-backdrop" data-search-close></div>
         <section class="search-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
+            <button class="search-close-button" type="button" aria-label="검색창 닫기" data-search-close><span></span><span></span></button>
             <div class="search-panel-inner">
                 <form class="search-form" role="search">
                     <label class="sr-only" for="site-search-input">검색어 입력</label>
@@ -880,7 +881,9 @@
             searchOverlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('search-is-open');
         }
-        searchOverlay.querySelector('[data-search-close]').addEventListener('click', closeSiteSearch);
+        searchOverlay.querySelectorAll('[data-search-close]').forEach((button) => {
+            button.addEventListener('click', closeSiteSearch);
+        });
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && searchOverlay.classList.contains('is-open')) closeSiteSearch();
         });

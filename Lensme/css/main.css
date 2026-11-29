@@ -2434,3 +2434,27 @@ body.search-is-open{overflow:hidden}
     .search-panel-inner { padding: 58px 20px 40px; }
     .search-close-button { top: 14px; right: 14px; }
 }
+
+
+/* Popular keyword chips compact sizing; keep search field size unchanged */
+.popular-search-list {
+    column-gap: 7px;
+    row-gap: 7px;
+}
+.popular-search-list button {
+    min-height: 33px;
+    padding: 5px 6px;
+    font-size: 12px;
+}
+/* Move close control below the magnifying-glass control */
+.search-close-button {
+    top: 88px;
+    right: 20px;
+}
+@media (max-width: 1024px) {
+    .search-close-button { top: 88px; right: 16px; }
+}
+@media (max-width: 600px) {
+    .search-close-button { top: 88px; right: 14px; }
+    .popular-search-list button { min-height: 36px; }
+}

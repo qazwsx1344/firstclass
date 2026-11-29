@@ -871,13 +871,12 @@
         const heroSection = document.querySelector('.hero-sec');
 
         function syncSearchOverlayPosition() {
-            if (!searchOverlay || !primaryNavigation || !heroSection || window.matchMedia('(max-width: 600px)').matches) return;
-            // Keep the dimmed backdrop directly below navigation, but align the white panel
-            // with the actual top edge of the hero banner to avoid the visible white overhang.
-            const navigationBottom = Math.ceil(primaryNavigation.getBoundingClientRect().bottom);
+            if (!searchOverlay || !heroSection || window.matchMedia('(max-width: 600px)').matches) return;
+            // Start the dim layer and the white search panel at the exact same hero-banner edge.
+            // This removes the exposed dark strip between the navigation and the panel.
             const heroTop = Math.ceil(heroSection.getBoundingClientRect().top);
-            searchOverlay.style.setProperty('--search-overlay-top', navigationBottom + 'px');
-            searchOverlay.style.setProperty('--search-panel-offset', Math.max(0, heroTop - navigationBottom) + 'px');
+            searchOverlay.style.setProperty('--search-overlay-top', heroTop + 'px');
+            searchOverlay.style.setProperty('--search-panel-offset', '0px');
         }
 
         window.addEventListener('resize', syncSearchOverlayPosition);

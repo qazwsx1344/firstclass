@@ -1383,6 +1383,8 @@ document.addEventListener('DOMContentLoaded',function(){
     var sourceCards=categoryMode==='bestnew'?uniqueCards:(categoryMode==='series'?uniqueCards:originalCards);
     var visible=sourceCards.filter(function(card){
       var name=card.querySelector('h3')?.textContent||'';
+      var requestedKeyword=new URLSearchParams(window.location.search).get('keyword');
+      if(requestedKeyword&&!name.toLowerCase().includes(requestedKeyword.toLowerCase())) return false;
       if(categoryMode==='series'&&activeSeries&&getSeriesName(card)!==activeSeries) return false;
       if(categoryMode==='other'&&getSeriesName(card)!=='기타') return false;
       if(categoryMode==='pick'&&!pickTabCards.includes(card)) return false;
@@ -1661,7 +1663,7 @@ document.addEventListener('DOMContentLoaded',function(){
     :null;
   if(requestedTabButton){
     requestedTabButton.click();
-    if(requestedTab==='series' && isHeroReservationEntry){
+    if(requestedTab==='series'){
       var requestedSeries=new URLSearchParams(window.location.search).get('series');
       if(requestedSeries){
         var requestedSeriesButton=Array.from(document.querySelectorAll('#all-lens-series-tabs button'))

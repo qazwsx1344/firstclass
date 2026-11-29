@@ -867,12 +867,13 @@
         /* 검색 오버레이: 페이지 이동 없이 인기 검색어 선택 */
         const searchOverlay = document.querySelector('#site-search');
         const searchInput = document.querySelector('#site-search-input');
-        const siteHeader = document.querySelector('.site-header');
+        const primaryNavigation = document.querySelector('.primary-navigation');
 
         function syncSearchOverlayPosition() {
-            if (!searchOverlay || !siteHeader || window.matchMedia('(max-width: 600px)').matches) return;
-            const headerBottom = Math.ceil(siteHeader.getBoundingClientRect().bottom);
-            searchOverlay.style.setProperty('--search-overlay-top', headerBottom + 'px');
+            if (!searchOverlay || !primaryNavigation || window.matchMedia('(max-width: 600px)').matches) return;
+            // Mega-menu background starts exactly at the bottom edge of the main navigation.
+            const navigationBottom = Math.ceil(primaryNavigation.getBoundingClientRect().bottom);
+            searchOverlay.style.setProperty('--search-overlay-top', navigationBottom + 'px');
         }
 
         window.addEventListener('resize', syncSearchOverlayPosition);

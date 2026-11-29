@@ -2514,3 +2514,24 @@ body.search-is-open{overflow:hidden}
     }
 }
 
+
+
+/* Desktop search layout matched to the revised Figma reference */
+@media (min-width: 1025px) {
+    .search-overlay {
+        top: var(--search-overlay-top, 110px) !important;
+        bottom: 0;
+        align-items: flex-start;
+    }
+    .search-panel {
+        width: min(605px, 100%);
+        height: 420px !important;
+        max-height: calc(100vh - var(--search-overlay-top, 110px));
+        margin-top: 0 !important;
+        box-sizing: border-box;
+    }
+    .search-panel-inner {
+        box-sizing: border-box;
+        padding: 26px 44px 42px;
+    }
+}

@@ -868,12 +868,16 @@
         const searchOverlay = document.querySelector('#site-search');
         const searchInput = document.querySelector('#site-search-input');
         const primaryNavigation = document.querySelector('.primary-navigation');
+        const heroSection = document.querySelector('.hero-sec');
 
         function syncSearchOverlayPosition() {
-            if (!searchOverlay || !primaryNavigation || window.matchMedia('(max-width: 600px)').matches) return;
-            // Mega-menu background starts exactly at the bottom edge of the main navigation.
+            if (!searchOverlay || !primaryNavigation || !heroSection || window.matchMedia('(max-width: 600px)').matches) return;
+            // Keep the dimmed backdrop directly below navigation, but align the white panel
+            // with the actual top edge of the hero banner to avoid the visible white overhang.
             const navigationBottom = Math.ceil(primaryNavigation.getBoundingClientRect().bottom);
+            const heroTop = Math.ceil(heroSection.getBoundingClientRect().top);
             searchOverlay.style.setProperty('--search-overlay-top', navigationBottom + 'px');
+            searchOverlay.style.setProperty('--search-panel-offset', Math.max(0, heroTop - navigationBottom) + 'px');
         }
 
         window.addEventListener('resize', syncSearchOverlayPosition);

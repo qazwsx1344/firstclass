@@ -2544,7 +2544,7 @@ body.search-is-open{overflow:hidden}
 /* Search overlay: match the reference position and keep the page behind it undimmed */
 @media (min-width: 1025px) {
     .search-overlay {
-        top: var(--search-overlay-top, 110px) !important;
+        top: calc(var(--search-overlay-top, 110px) - 16px) !important;
         right: 0;
         bottom: 0;
         left: 0;

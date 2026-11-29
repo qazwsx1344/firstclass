@@ -867,15 +867,13 @@
         /* 검색 오버레이: 페이지 이동 없이 인기 검색어 선택 */
         const searchOverlay = document.querySelector('#site-search');
         const searchInput = document.querySelector('#site-search-input');
-        const primaryNavigation = document.querySelector('.primary-navigation');
-        const heroSection = document.querySelector('.hero-sec');
+        const siteHeader = document.querySelector('.site-header');
 
         function syncSearchOverlayPosition() {
-            if (!searchOverlay || !heroSection || window.matchMedia('(max-width: 600px)').matches) return;
-            // Start the dim layer and the white search panel at the exact same hero-banner edge.
-            // This removes the exposed dark strip between the navigation and the panel.
-            const heroTop = Math.ceil(heroSection.getBoundingClientRect().top);
-            searchOverlay.style.setProperty('--search-overlay-top', heroTop + 'px');
+            if (!searchOverlay || !siteHeader || window.matchMedia('(max-width: 600px)').matches) return;
+            // Align the overlay and the white search panel exactly to the bottom edge of the full header.
+            const headerBottom = Math.ceil(siteHeader.getBoundingClientRect().bottom);
+            searchOverlay.style.setProperty('--search-overlay-top', headerBottom + 'px');
             searchOverlay.style.setProperty('--search-panel-offset', '0px');
         }
 

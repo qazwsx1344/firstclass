@@ -2557,9 +2557,9 @@ body.search-is-open{overflow:hidden}
         opacity: 1 !important;
     }
     .search-panel {
-        flex: 0 0 min(605px, 100%);
-        width: min(605px, 100%);
-        height: 420px !important;
+        flex: 0 0 min(565px, 100%);
+        width: min(565px, 100%);
+        height: 390px !important;
         max-height: calc(100vh - var(--search-overlay-top, 110px));
         margin: 0 !important;
         box-sizing: border-box;

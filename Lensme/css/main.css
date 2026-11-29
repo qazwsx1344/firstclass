@@ -1931,7 +1931,7 @@ body {
     top: 100%;
     left: 50%;
     width: 100vw;
-    height: 160px;
+    height: 180px;
     transform: translateX(-50%);
     background: #A78FD2;
     border-radius: 0 0 18px 18px;
@@ -2533,5 +2533,18 @@ body.search-is-open{overflow:hidden}
     .search-panel-inner {
         box-sizing: border-box;
         padding: 26px 44px 42px;
+    }
+}
+
+
+/* Search open: dim the thin strip below the header without moving the panel */
+@media (min-width: 1025px) {
+    .search-overlay {
+        top: calc(var(--search-overlay-top, 110px) - 15px) !important;
+        bottom: 0;
+        align-items: flex-start;
+    }
+    .search-panel {
+        margin-top: 15px !important;
     }
 }

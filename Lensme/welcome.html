@@ -12,15 +12,15 @@
 <script src="js/subpage.js" defer></script>
 <style>
 .welcome-page{color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.welcome-hero{position:relative;display:flex;align-items:center;min-height:390px;overflow:hidden;background:radial-gradient(circle at 78% 45%,#fff 0,#f0e7fc 30%,#e4d5f8 68%,#f7f2fc 100%)}
-.welcome-hero:after{position:absolute;right:7%;bottom:-190px;width:560px;height:360px;border:1px solid rgba(172,151,220,.45);border-radius:50%;content:"";transform:rotate(-14deg)}
-.welcome-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;width:min(92%,1480px);margin:0 auto;padding:58px 0}
+.welcome-hero{position:relative;height:clamp(270px,22vw,360px);min-height:0;overflow:hidden;background:#eee7f8}
+.welcome-hero:after{display:none}
+.welcome-hero-inner{position:relative;z-index:1;width:100%;height:100%;margin:0;padding:0}
 .welcome-eyebrow{margin:0 0 12px;color:#8e6ac5;font-size:clamp(22px,3vw,40px);font-weight:300;letter-spacing:.04em}
 .welcome-hero h1{margin:0;color:#8156bb;font-size:clamp(42px,6vw,76px);font-weight:800;line-height:.98;letter-spacing:-.055em}
 .welcome-hero-copy>p:not(.welcome-eyebrow){margin:22px 0 26px;color:#514663;font-size:clamp(16px,1.8vw,21px);line-height:1.55}
 .welcome-primary-link{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:#9871d1;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
 .welcome-primary-link:hover{background:#7863a8;transform:translateY(-2px)}
-.welcome-gift{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px}.welcome-gift img{display:block;width:100%;max-width:620px;height:auto;object-fit:contain}
+.welcome-gift{position:absolute;inset:0;display:block;min-height:0}.welcome-gift img{display:block;width:100%;max-width:none;height:100%;object-fit:cover;object-position:center}
 .welcome-gift-box{position:relative;display:flex;width:min(72%,360px);height:220px;align-items:center;justify-content:center;border:1px solid #d4b9f2;border-radius:24px;background:linear-gradient(145deg,#fff,#e8d8fa);box-shadow:0 24px 45px rgba(111,76,157,.18);transform:rotate(-5deg)}
 .welcome-gift-box:before{position:absolute;top:-1px;bottom:-1px;left:42%;width:18%;background:linear-gradient(90deg,#a77add,#d5b9f2);content:""}
 .welcome-gift-box:after{position:absolute;top:-45px;left:34%;width:32%;height:65px;border:14px solid #a77add;border-radius:50% 50% 12px 50%;content:"";transform:rotate(-24deg)}
@@ -60,7 +60,7 @@
 .welcome-notice{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 26px;border-radius:20px;background:#f1e7fb;color:#65527f;font-size:13px}
 .welcome-notice strong{margin-right:12px;color:#7653a8}
 .welcome-notice a{flex:0 0 auto;color:#7653a8;font-weight:700;text-decoration:none}
-@media(max-width:760px){.welcome-hero-inner{grid-template-columns:1fr;gap:0;padding:48px 0 30px}.welcome-gift{min-height:210px}.welcome-gift-box{width:230px;height:150px}.welcome-ticket{right:8%;bottom:0;min-width:170px;padding:12px 16px}.welcome-ticket strong{font-size:30px}.welcome-content{padding:44px 0 64px}.welcome-section{margin-bottom:42px}.welcome-coupon-feature{grid-template-columns:100px 1fr;gap:12px;padding:20px}.welcome-coupon-feature .welcome-primary-link{grid-column:1/-1;justify-self:stretch}.welcome-coupon-art .ticket-icon{width:88px;height:62px;font-size:28px}.welcome-pickup-card{grid-template-columns:1fr}.welcome-pickup-image{order:-1;min-height:180px}.welcome-pickup-image img{min-height:180px;max-height:220px}.welcome-coupon-grid{grid-template-columns:1fr;gap:12px}.welcome-coupon-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}.welcome-coupon-visual{min-height:120px;margin:12px}.welcome-coupon-card p{padding:12px;text-align:left}.welcome-notice{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(max-width:760px){.welcome-hero{height:220px}.welcome-hero-inner{width:100%;padding:0}.welcome-gift{min-height:0}.welcome-gift img{object-position:center}.welcome-gift-box{width:230px;height:150px}.welcome-ticket{right:8%;bottom:0;min-width:170px;padding:12px 16px}.welcome-ticket strong{font-size:30px}.welcome-content{padding:44px 0 64px}.welcome-section{margin-bottom:42px}.welcome-coupon-feature{grid-template-columns:100px 1fr;gap:12px;padding:20px}.welcome-coupon-feature .welcome-primary-link{grid-column:1/-1;justify-self:stretch}.welcome-coupon-art .ticket-icon{width:88px;height:62px;font-size:28px}.welcome-pickup-card{grid-template-columns:1fr}.welcome-pickup-image{order:-1;min-height:180px}.welcome-pickup-image img{min-height:180px;max-height:220px}.welcome-coupon-grid{grid-template-columns:1fr;gap:12px}.welcome-coupon-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}.welcome-coupon-visual{min-height:120px;margin:12px}.welcome-coupon-card p{padding:12px;text-align:left}.welcome-notice{align-items:flex-start;flex-direction:column;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.welcome-primary-link{transition:none}}
 </style>
 </head>
@@ -91,8 +91,7 @@
 <main class="welcome-page">
 <section class="welcome-hero">
 <div class="welcome-hero-inner">
-<div class="welcome-hero-copy"><p class="welcome-eyebrow">WELCOME TO</p><h1>LENS ME!</h1><p>지금, 렌즈미와 함께하세요<br>더 특별한 혜택이 기다려요!</p></div>
-<div class="welcome-gift"><img src="img/lens_ai_01.png" alt="보라색 선물상자와 신규 회원 5,000원 할인쿠폰"></div>
+<div class="welcome-gift"><img src="img/lens_ai_01.png" alt="WELCOME TO LENS ME 문구와 보라색 선물상자, 신규 회원 5,000원 할인쿠폰"></div>
 </div>
 </section>
 <div class="welcome-content" id="welcome-benefits">

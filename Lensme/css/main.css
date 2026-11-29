@@ -2488,3 +2488,20 @@ body.search-is-open{overflow:hidden}
         bottom: 18px;
     }
 }
+
+
+/* Align the white search panel with the hero banner, while the dim backdrop
+   continues to cover the small gap immediately below the navigation. */
+@media (min-width: 601px) {
+    .search-overlay {
+        align-items: flex-start;
+    }
+    .search-panel {
+        margin-top: var(--search-panel-offset, 0px);
+    }
+}
+@media (max-width: 600px) {
+    .search-panel {
+        margin-top: 0;
+    }
+}

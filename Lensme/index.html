@@ -918,7 +918,31 @@
         });
         document.querySelector('.search-form').addEventListener('submit', (event) => {
             event.preventDefault();
-            searchInput.focus();
+            const keyword = searchInput.value.trim();
+            if (!keyword) {
+                searchInput.focus();
+                return;
+            }
+
+            const normalizedKeyword = keyword.replace(/\\s+/g, '').toLowerCase();
+            const seriesSearchMap = [
+                { names: ['포그베일'], series: '포그베일' },
+                { names: ['루미문', '글림엣지'], series: '루미문 & 글림엣지' },
+                { names: ['크림앤스윗'], series: '크림앤스윗' },
+                { names: ['클로아'], series: '클로아' },
+                { names: ['미니블'], series: '미니블' },
+                { names: ['유스', '유스핏', '유스온'], series: '유스 / 유스핏 / 유스온' },
+                { names: ['빅클로링', '클로링'], series: '클로링' },
+                { names: ['악마원데이', '악마컨택트'], series: '악마 컨택트' }
+            ];
+            const matchedSeries = seriesSearchMap.find((item) =>
+                item.names.some((name) => normalizedKeyword.includes(name.replace(/\\s+/g, '').toLowerCase()))
+            );
+
+            const destination = matchedSeries
+                ? 'all.html?tab=series&series=' + encodeURIComponent(matchedSeries.series) + '&from=search'
+                : 'all.html?tab=all&keyword=' + encodeURIComponent(keyword) + '&from=search';
+            window.location.href = destination;
         });
 
         const menuButton = document.querySelector('.mobile-menu-button');

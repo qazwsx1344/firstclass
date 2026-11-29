@@ -2334,7 +2334,7 @@ body {
 .search-icon::after{position:absolute;right:-6px;bottom:-4px;width:8px;height:2px;border-radius:2px;background:currentColor;content:"";transform:rotate(48deg);transform-origin:left center}
 .search-overlay{position:fixed;z-index:999;inset:170px 0 0;display:flex;justify-content:flex-end;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
 .search-overlay.is-open{visibility:visible;opacity:1;pointer-events:auto}
-.search-overlay-backdrop{position:absolute;inset:0;background:rgba(24,21,31,.42)}
+.search-overlay-backdrop{position:absolute;inset:0;background:transparent}
 .search-panel{position:relative;z-index:1;width:min(650px,100%);height:min(620px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:0 0 0 36px;background:#FEFEFC;box-shadow:-12px 16px 40px rgba(30,24,43,.08);transform:translateX(28px);transition:transform .25s ease;scrollbar-width:thin;scrollbar-color:#AC97DC #F5F1FA}
 .search-overlay.is-open .search-panel{transform:translateX(0)}
 .search-panel-inner{width:100%;min-height:100%;padding:40px 44px 54px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
@@ -2376,7 +2376,10 @@ body.search-is-open{overflow:hidden}
 /* Search overlay alignment and close control correction */
 @media (min-width: 1025px) {
     .search-overlay {
-        inset: 120px 0 0 !important;
+        top: var(--search-overlay-top, 120px) !important;
+        right: 0;
+        bottom: 0;
+        left: 0;
         align-items: flex-start;
     }
     .search-panel {
@@ -2536,15 +2539,3 @@ body.search-is-open{overflow:hidden}
     }
 }
 
-
-/* Search open: dim the thin strip below the header without moving the panel */
-@media (min-width: 1025px) {
-    .search-overlay {
-        top: calc(var(--search-overlay-top, 110px) - 15px) !important;
-        bottom: 0;
-        align-items: flex-start;
-    }
-    .search-panel {
-        margin-top: 15px !important;
-    }
-}

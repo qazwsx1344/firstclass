@@ -867,9 +867,20 @@
         /* 검색 오버레이: 페이지 이동 없이 인기 검색어 선택 */
         const searchOverlay = document.querySelector('#site-search');
         const searchInput = document.querySelector('#site-search-input');
+        const siteHeader = document.querySelector('.site-header');
+
+        function syncSearchOverlayPosition() {
+            if (!searchOverlay || !siteHeader || window.matchMedia('(max-width: 600px)').matches) return;
+            const headerBottom = Math.ceil(siteHeader.getBoundingClientRect().bottom);
+            searchOverlay.style.setProperty('--search-overlay-top', headerBottom + 'px');
+        }
+
+        window.addEventListener('resize', syncSearchOverlayPosition);
+        window.addEventListener('scroll', syncSearchOverlayPosition, { passive: true });
         document.querySelectorAll('.search-open-button, .mobile-search-button').forEach((button) => {
             button.addEventListener('click', (event) => {
                 event.preventDefault();
+                syncSearchOverlayPosition();
                 searchOverlay.classList.add('is-open');
                 searchOverlay.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('search-is-open');

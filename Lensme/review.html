@@ -120,7 +120,7 @@
 <div class="review-heading-copy"><p class="review-page-description">렌즈미와 함께한 생생한 착용 후기를 확인해 보세요.</p></div>
 <a class="review-write-link" href="login.html">리뷰 작성하기</a>
 </div>
-<div class="review-summary"><strong>전체리뷰 <span id="review-count">10,889</span></strong><div class="review-filter" role="group" aria-label="리뷰 종류"><button type="button" class="is-active" data-rating="all">전체</button><button type="button" data-rating="5">별점 5점</button><button type="button" data-rating="4">별점 4점</button></div></div>
+<div class="review-summary"><strong>전체리뷰 <span id="review-count">10,889</span></strong><div class="review-filter" role="group" aria-label="별점별 리뷰 필터"><button type="button" class="is-active" data-rating="all">전체별점</button><button type="button" data-rating="5">5점</button><button type="button" data-rating="4">4점</button><button type="button" data-rating="3">3점</button><button type="button" data-rating="2">2점</button><button type="button" data-rating="1">1점</button></div></div>
 <div class="review-controls">
 <label class="review-search"><input id="review-search-input" type="search" placeholder="상품명 또는 리뷰 내용 검색" aria-label="상품명 또는 리뷰 내용 검색"></label>
 <select class="review-select" id="review-sort" aria-label="리뷰 정렬"><option value="newest">최신순</option><option value="oldest">오래된순</option><option value="rating">별점 높은순</option></select>
@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded',function(){
  sentinel.setAttribute('aria-hidden','true');
  list.after(sentinel);
  function dateOf(card){const m=(card.querySelector('.review-date')?.textContent||'').match(/\\d{4}-\\d{2}-\\d{2}/);return m?new Date(m[0]).getTime():0}
- function starsOf(card){return (card.querySelector('.review-stars')?.alt||'').includes('4점')?4:5}
+ function starsOf(card){const match=(card.querySelector('.review-stars')?.alt||'').match(/([1-5])점/);return match?Number(match[1]):0}
  function getVisible(){
   const q=search.value.trim().toLowerCase();
   return cards.filter(card=>{

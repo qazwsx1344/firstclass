@@ -393,17 +393,17 @@
 <script>
 document.addEventListener('DOMContentLoaded',function(){
  const list=document.getElementById('review-list');
- const cards=Array.from(list.querySelectorAll('.review-list-card'));
+ const originalCards=Array.from(list.querySelectorAll('.review-list-card'));
  const search=document.getElementById('review-search-input');
  const sort=document.getElementById('review-sort');
  const count=document.getElementById('review-count');
  const empty=document.getElementById('review-empty');
  const filters=Array.from(document.querySelectorAll('.review-filter button'));
  const batchSize=8;
+ let cards=originalCards.slice();
  let rating='all';
- let loadedCount=batchSize;
- let visibleCards=[];
  let loading=false;
+ let copyIndex=0;
  const sentinel=document.createElement('div');
  sentinel.className='review-scroll-sentinel';
  sentinel.setAttribute('aria-hidden','true');
@@ -421,41 +421,48 @@ document.addEventListener('DOMContentLoaded',function(){
    return dateOf(b)-dateOf(a);
   });
  }
- function render(reset=true){
-  visibleCards=getVisible();
-  if(reset)loadedCount=batchSize;
-  cards.forEach(card=>{card.hidden=true});
-  visibleCards.slice(0,loadedCount).forEach(card=>{card.hidden=false});
+ function applyFilters(){
+  const visible=getVisible();
+  cards.forEach(card=>{card.hidden=!visible.includes(card)});
   count.textContent='10,889';
-  empty.style.display=visibleCards.length?'none':'block';
-  sentinel.hidden=loadedCount>=visibleCards.length;
+  empty.style.display=visible.length?'none':'block';
  }
- function loadMore(){
-  if(loading||loadedCount>=visibleCards.length)return;
+ function appendReviews(){
+  if(loading||!originalCards.length)return;
   loading=true;
-  loadedCount=Math.min(loadedCount+batchSize,visibleCards.length);
-  visibleCards.slice(0,loadedCount).forEach(card=>{card.hidden=false});
-  sentinel.hidden=loadedCount>=visibleCards.length;
+  const fragment=document.createDocumentFragment();
+  for(let i=0;i<batchSize;i++){
+   const source=originalCards[copyIndex%originalCards.length];
+   const clone=source.cloneNode(true);
+   clone.removeAttribute('id');
+   clone.dataset.demoRepeat='true';
+   clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   fragment.appendChild(clone);
+   cards.push(clone);
+   copyIndex++;
+  }
+  list.appendChild(fragment);
+  applyFilters();
   loading=false;
  }
  filters.forEach(button=>button.addEventListener('click',()=>{
   rating=button.dataset.rating;
   filters.forEach(b=>b.classList.toggle('is-active',b===button));
-  render();
+  applyFilters();
  }));
- search.addEventListener('input',()=>render());
- sort.addEventListener('change',()=>render());
+ search.addEventListener('input',applyFilters);
+ sort.addEventListener('change',applyFilters);
  if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting))loadMore();
-  },{rootMargin:'500px 0px'});
+   if(entries.some(entry=>entry.isIntersecting))appendReviews();
+  },{rootMargin:'700px 0px'});
   observer.observe(sentinel);
  }else{
   window.addEventListener('scroll',()=>{
-   if(sentinel.getBoundingClientRect().top<window.innerHeight+500)loadMore();
+   if(sentinel.getBoundingClientRect().top<window.innerHeight+700)appendReviews();
   },{passive:true});
  }
- render();
+ applyFilters();
 });</script>
 </body>
 </html>

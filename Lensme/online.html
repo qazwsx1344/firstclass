@@ -233,6 +233,25 @@
 </div>
 <script>
 (function(){
+  (function(){
+  var KEY='lensmeLikedProducts';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function paint(button,name){
+    var liked=read().indexOf(name)>-1;
+    button.classList.toggle('is-liked',liked);
+    button.setAttribute('aria-pressed',liked?'true':'false');
+    button.setAttribute('aria-label',liked?'찜 취소':'찜하기');
+    var img=button.querySelector('img');
+    if(img)img.src=liked?'img/ant_heart_in.svg':'img/ant_heart_out.svg';
+  }
+  function toggle(button,name){
+    var items=read(),idx=items.indexOf(name);
+    if(idx>-1)items.splice(idx,1);else items.push(name);
+    try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}
+    paint(button,name);
+  }
+  window.LensmeWishlist={paint:paint,toggle:toggle};
+})();
   var section=document.querySelector('.online-lens-page');
   if(!section)return;
   var counts={brown:14,gray:15,choco:5,blue:3,green:3,pink:4,violet:3,etc:2};
@@ -248,6 +267,14 @@
     etc:['PICK_img02.png','new_05.png']
   };
   var tabs=Array.from(section.querySelectorAll('.online-lens-tab'));
+  grid.addEventListener('click',function(event){
+    var button=event.target.closest('.lensme-wishlist-heart');
+    if(!button)return;
+    event.preventDefault();event.stopPropagation();
+    var card=button.closest('.online-lens-card');
+    window.LensmeWishlist.toggle(button,(card?.querySelector('h3')?.textContent||'').trim());
+  });
+
   var countText=section.querySelector('.online-lens-count');
   var grid=section.querySelector('.online-lens-grid');
   var pagination=section.querySelector('.online-lens-pagination');
@@ -262,6 +289,14 @@
     image.alt='온라인 전용 '+labels[color]+' 컬러 렌즈';
     image.loading='lazy';
     imageWrap.appendChild(image);
+    /* lensme-wishlist-online */
+    var heart=document.createElement('button');
+    heart.type='button';heart.className='best-new-heart lensme-wishlist-heart';
+    heart.setAttribute('aria-label','찜하기');heart.setAttribute('aria-pressed','false');
+    heart.innerHTML='<img src="img/ant_heart_out.svg" alt="">';
+    imageWrap.appendChild(heart);
+    window.LensmeWishlist.paint(heart,'온라인 전용 '+labels[color]+' 렌즈');
+
     var title=document.createElement('h3');
     title.textContent='온라인 전용 '+labels[color]+' 렌즈';
     var price=document.createElement('p');

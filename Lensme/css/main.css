@@ -2626,3 +2626,12 @@ body:has(#wrap) .site-header{
 .ar-phone-screen small{font-size:9px;line-height:1.5}
 @media(max-width:600px){.ar-guide-dialog{padding:38px 16px 18px;border-radius:18px}.ar-guide-title{font-size:17px}.ar-guide-description{font-size:13px}.ar-guide-tabs button{font-size:13px;padding:12px 5px}.ar-guide-visual{height:270px}.ar-phone{transform:scale(.88)}}
 
+
+
+/* AR 앱 다운로드 QR */
+.ar-download-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 18px 24px;text-align:center;background:#fff;border-radius:18px;max-width:360px;margin:0 auto}
+.ar-download-qr{display:block;width:190px;height:190px;object-fit:contain;padding:8px;background:#fff;border:1px solid #eee;border-radius:10px}
+.ar-download-card strong{font-size:18px;color:#222}
+.ar-download-card p{margin:0;font-size:14px;line-height:1.5;color:#666}
+.ar-download-card>a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:24px;background:#6b55a5;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+@media(max-width:600px){.ar-download-card{padding:18px 12px}.ar-download-qr{width:168px;height:168px}}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="렌즈미 고객들의 생생한 렌즈 착용 후기를 만나보세요.">
+<title>REVIEW | LENS ME</title>
+<link rel="stylesheet" href="../css/default.css">
+<link rel="stylesheet" href="../font/css/pretendardvariable.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/subpage.css">
+<style>
+.review-page{padding:58px 0 110px;background:#fff;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.review-page-inner{width:min(92%,1480px);margin:0 auto}
+.review-page-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:42px;color:#8b849b;font-size:13px}
+.review-page-breadcrumb a{color:inherit;text-decoration:none}
+.review-page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid #e9e5ef}
+.review-page-eyebrow{margin:0 0 10px;color:#8b78b5;font-size:13px;font-weight:700;letter-spacing:.12em}
+.review-page-heading h1{margin:0;color:#292536;font-size:clamp(30px,3vw,44px);font-weight:600;letter-spacing:-.04em}
+.review-page-description{margin:12px 0 0;color:#777180;font-size:15px;line-height:1.6}
+.review-write-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:132px;height:46px;padding:0 22px;border:1px solid #7863a8;border-radius:999px;background:#7863a8;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.review-write-link:hover{background:#fff;color:#7863a8}
+.review-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 22px}
+.review-summary strong{color:#292536;font-size:17px;font-weight:600}
+.review-summary strong span{margin-left:6px;color:#7863a8}
+.review-controls{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.review-search{display:flex;align-items:center;flex:1;max-width:420px;height:44px;border:1px solid #ded9e8;border-radius:8px;background:#fff}
+.review-search input{width:100%;height:100%;padding:0 14px;border:0;outline:0;background:transparent;color:#292536;font:400 14px "Pretendard Variable",Pretendard,sans-serif}
+.review-search input::placeholder{color:#aaa4b3}
+.review-select{height:44px;min-width:130px;padding:0 34px 0 12px;border:1px solid #ded9e8;border-radius:8px;background:#fff;color:#625e6a;font:400 13px "Pretendard Variable",Pretendard,sans-serif}
+.review-filter{display:flex;gap:7px}
+.review-filter button{height:40px;padding:0 16px;border:1px solid #ded9e8;border-radius:999px;background:#fff;color:#625e6a;font:500 13px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.review-filter button.is-active{border-color:#7863a8;background:#7863a8;color:#fff}
+.review-list-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 22px}
+.review-list-card{min-width:0}
+.review-list-card .review-image{display:block;width:100%;aspect-ratio:1/1;border-radius:18px;object-fit:cover;background:#f5f1fa}
+.review-list-card .review-stars{display:block;width:118px;height:20px;max-width:75%;margin:18px 0 9px;object-fit:contain;object-position:left center}
+.review-list-card h3{overflow:hidden;margin:0 0 7px;color:#292536;font-size:16px;font-weight:600;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.review-list-card .review-copy{display:-webkit-box;overflow:hidden;margin:0 0 10px;color:#625e6a;font-size:14px;line-height:1.55;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:43px}
+.review-list-card .review-date{margin:0;color:#9993a1;font-size:12px}
+.review-empty{display:none;padding:90px 20px;color:#8b849b;text-align:center}
+.review-pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:56px}
+.review-pagination button{min-width:34px;height:34px;padding:0 8px;border:0;border-radius:50%;background:transparent;color:#625e6a;font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.review-pagination button.is-active{background:#7863a8;color:#fff}
+.review-pagination button:disabled{opacity:.35;cursor:default}
+@media(max-width:1024px){.review-list-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}}
+@media(max-width:700px){.review-page{padding:34px 0 70px}.review-page-breadcrumb{margin-bottom:28px}.review-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:22px}.review-write-link{min-width:116px;height:42px}.review-summary{margin:26px 0 18px}.review-controls{flex-wrap:wrap}.review-search{flex-basis:100%;max-width:none}.review-filter{flex:1}.review-filter button{flex:1;padding:0 10px}.review-select{flex:1;min-width:0}.review-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.review-list-card .review-image{border-radius:13px}.review-list-card .review-stars{width:94px;height:17px;margin:12px 0 7px}.review-list-card h3{font-size:13px}.review-list-card .review-copy{font-size:12px;min-height:37px}.review-list-card .review-date{font-size:11px}.review-pagination{margin-top:38px}}
+@media(prefers-reduced-motion:reduce){.review-write-link{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<header class="site-header">
+            <div class="header-inner">
+                <div class="header-top">
+                    <div class="header-utility">
+                        <a class="welcome" href="welcome.html" aria-label="Welcome 혜택 페이지">welcome!</a>
+                        <a href="#" class="search-open-button" aria-label="검색 열기">검색</a>
+                        <a href="#">고객센터</a>
+                        <a href="login.html">로그인/마이페이지</a>
+                        <a href="cart.html">장바구니</a>
+                    </div>
+                    <a class="header-logo" href="index.html" aria-label="렌즈미 홈">
+                        <img src="img/logo_new%202.svg" alt="렌즈미">
+                    </a>
+                    <button class="mobile-search-button" type="button" aria-label="검색 열기"><span class="search-icon" aria-hidden="true"></span></button>
+                <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">
+                        <span></span>
+                        <span></span>
+                        <span class="sr-only">메뉴 열기</span>
+                    </button>
+                </div>
+                <nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+                    <div class="nav-item">
+                        <a href="#" aria-expanded="false">렌즈</a>
+                        <ul class="nav-submenu">
+                            <li><a href="all.html?tab=all">전체</a></li>
+                            <li><a href="all.html?tab=best">BEST/NEW</a></li>
+                            <li><a href="all.html?tab=period">주기별</a></li>
+                            <li><a href="all.html?tab=function">기능별</a></li>
+                            <li><a href="all.html?tab=series">시리즈별</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-item nav-highlight">
+                        <a href="#" aria-expanded="false">나만의 렌즈 찾기</a>
+                        <ul class="nav-submenu">
+                            <li><a href="finder.html">나만의 렌즈 찾기</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" aria-expanded="false">온라인 전용</a>
+                        <ul class="nav-submenu">
+                            <li><a href="online.html">온라인 전용 렌즈</a></li>
+                            <li><a href="#">온라인 전용 혜택</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-item">
+                        <a href="https://qazwsx1344.github.io/firstclass/Lensme/store.html" aria-expanded="false">매장찾기</a>
+                        <ul class="nav-submenu">
+                            <li><a href="store.html">매장찾기</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" aria-expanded="false">EVENT</a>
+                        <ul class="nav-submenu">
+                            <li><a href="event.html">쿠폰</a></li>
+                            <li><a href="#">할인</a></li>
+                        </ul>
+                    </div>
+                    <div class="nav-item">
+                        <a href="#" aria-expanded="false">브랜드</a>
+                        <ul class="nav-submenu">
+                            <li><a href="brand.html">렌즈미 소개</a></li>
+                            <li><a href="#">렌즈미 뉴스</a></li>
+                            <li><a href="#">Dr. 렌즈미</a></li>
+                        </ul>
+                    </div>
+                </nav>
+                            </div>
+                        </header>
+<main class="review-page">
+<div class="review-page-inner">
+<nav class="review-page-breadcrumb" aria-label="현재 위치"><a href="index.html">HOME</a><span>/</span><span>REVIEW</span></nav>
+<div class="review-page-heading">
+<div><p class="review-page-eyebrow">LENS ME REVIEW</p><h1>REVIEW</h1><p class="review-page-description">렌즈미와 함께한 생생한 착용 후기를 확인해 보세요.</p></div>
+<a class="review-write-link" href="login.html">리뷰 작성하기</a>
+</div>
+<div class="review-summary"><strong>전체 리뷰 <span id="review-count">30</span></strong><div class="review-filter" role="group" aria-label="리뷰 종류"><button type="button" class="is-active" data-rating="all">전체</button><button type="button" data-rating="5">별점 5점</button><button type="button" data-rating="4">별점 4점</button></div></div>
+<div class="review-controls">
+<label class="review-search"><input id="review-search-input" type="search" placeholder="상품명 또는 리뷰 내용 검색" aria-label="상품명 또는 리뷰 내용 검색"></label>
+<select class="review-select" id="review-sort" aria-label="리뷰 정렬"><option value="newest">최신순</option><option value="oldest">오래된순</option><option value="rating">별점 높은순</option></select>
+</div>
+<section class="review-list-grid" id="review-list" aria-label="고객 리뷰 목록">
+<article class="review-list-card">
+                                <img class="review-image" src="img/revlew_01.png" alt="클로아 베리팝 렌즈 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>클로아 베리팝</h3>
+                                <p class="review-copy">핑크색이 섞인 렌즈라고 하면...</p>
+                                <p class="review-date">김** 2026-07-01</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/revlew_02.png" alt="크림앤스윗 크림그레이 렌즈 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>크림앤스윗 크림그레이</h3>
+                                <p class="review-copy">렌즈의 크림앤스윗 크림그레이...</p>
+                                <p class="review-date">이** 2026-07-03</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/revlew_03.png" alt="클로아 베이지팝 렌즈 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>클로아 베이지팝</h3>
+                                <p class="review-copy">렌즈미는 축고정렌즈도 눈이 ...</p>
+                                <p class="review-date">박** 2026-06-17</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/revlew_04.png" alt="누오 원데이 브라운 렌즈 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3> 누오 원데이 브라운 (10p)</h3>
+                                <p class="review-copy">넘 예뻐요 데일리렌즈로 추천합...</p>
+                                <p class="review-date">김** 2025-12-05</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/revlew_05.png" alt="루미문 원데이 미스트그레이 렌즈 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3> 루미문 원데이 미스트그레이</h3>
+                                <p class="review-copy">체감 직경 작아요 한 13.2 정도...</p>
+                                <p class="review-date">박** 2026-10-09</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_06.png" alt="미니블 틴트쵸코 렌즈 착용 후기">
+                                <img class="review-stars" src="img/Star_review_4.svg" alt="별점 4점">
+                                <h3>미니블 틴트쵸코</h3>
+                                <p class="review-copy">이뻐염 근데 빛 완전 아래에서...</p>
+                                <p class="review-date">이** 2026-10-3</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_07.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">적당한 직경으로 울망한 눈매 연출이 가능해요!...</p>
+                                <p class="review-date">이** 2026-10-29</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_08.png" alt="악마 원데이 리얼썸 다크쵸코 (30p) 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>악마 원데이 리얼썸 다크쵸코 (30p)</h3>
+                                <p class="review-copy">아주 근본있습니다. 끼부림 없는 단순 쵸코렌즈...</p>
+                                <p class="review-date">강** 2026-10-29</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_09.png" alt="데이린 쵸코 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>데이린 쵸코</h3>
+                                <p class="review-copy">원래 제 눈동자 색보다 어두워서 안광 없어...</p>
+                                <p class="review-date">김** 2026-10-29</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_10.png" alt="유스 원데이 블랙 (10p) 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>유스 원데이 블랙 (10p)</h3>
+                                <p class="review-copy">자연스럽고 편한 블랙 렌즈 추천,...</p>
+                                <p class="review-date">황** 2026-10-29 </p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_11.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">섬세하게 스며드는 오묘한 소프트 그레이 컬러라서 인상...</p>
+                                <p class="review-date">우** 2026-10-28</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_12.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">스몰직경으로 쿨톤분들 데일리로 찰떡인 렌즈 발견...</p>
+                                <p class="review-date">조** 2026-10-28</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_13.png" alt="오묘 달 핑크 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>오묘 달 핑크</h3>
+                                <p class="review-copy">렌즈미싸우자는거예요?</p>
+                                <p class="review-date">최** 2026-10-26</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_14.png" alt="포그베일 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_4.svg" alt="별점 4점">
+                                <h3>포그베일 그레이</h3>
+                                <p class="review-copy">평소에 13.5 이상으로만 착용했었는데...</p>
+                                <p class="review-date">김** 2026-10-26</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_15.png" alt="아이듀 톤업브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>아이듀 톤업브라운</h3>
+                                <p class="review-copy">원데이고 가격도 너무 괜찮아서 구매해봤어요!...</p>
+                                <p class="review-date">이** 2026-10-25</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_16.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">포그베일 디자인 너무 예뻐요ㅠㅠㅠ</p>
+                                <p class="review-date">정** 2026-10-22</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_17.png" alt="누오 원데이 쵸코 (10p) 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>누오 원데이 쵸코 (10p)</h3>
+                                <p class="review-copy">저는 무쌍 꼬막눈인데 개눈 안되는 렌즈는 얘가...</p>
+                                <p class="review-date">배** 2026-10-20</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_18.png" alt="포그베일 원데이 브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 브라운</h3>
+                                <p class="review-copy">직경은 크지 않아서 부담스럽지 않으면서 하이라이팅...</p>
+                                <p class="review-date">이** 2026-10-19</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_19.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">그레이 렌즈지만 튀거나 부담스럽지않고 직경도....</p>
+                                <p class="review-date">김** 2026-10-18</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_21.png" alt="포그베일 원데이 브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 브라운</h3>
+                                <p class="review-copy">평소 데일리로 끼기 너무 좋은 브라운 렌즈...</p>
+                                <p class="review-date">이** 2026-10-23 </p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_22.png" alt=" 포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">그레이 렌즈는 좋아하는데 정착을 못 한 분들,...</p>
+                                <p class="review-date">노** 2026-10-15</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_23 .png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">그레이는 넘 튈까 봐 고민이라면 포그베일을...</p>
+                                <p class="review-date">심** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_25.png" alt="포그베일 원데이 브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 브라운</h3>
+                                <p class="review-copy">루미문만 끼다가 포그베일 써봤는데 완전...</p>
+                                <p class="review-date">심** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_24.png" alt="포그베일 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 그레이</h3>
+                                <p class="review-copy">렌즈미 포그베일 그레이...</p>
+                                <p class="review-date">강** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_26 .png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">렌즈미 포그베일 그레이...</p>
+                                <p class="review-date">강** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_30.png" alt="포그베일 브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 브라운</h3>
+                                <p class="review-copy">렌즈미 포그베일 브라운...</p>
+                                <p class="review-date">강** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_27.png" alt="포그베일 원데이 브라운 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 브라운</h3>
+                                <p class="review-copy">자연스러우면서도 눈빛에 은은하게 포인트를...</p>
+                                <p class="review-date">강** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_28.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">위아래로 들어간 하이라이팅이 애니메이션...</p>
+                                <p class="review-date">이** 2026-10-14</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_29.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">뚜렷하고 느좋</p>
+                                <p class="review-date">강** 2026-10-13</p>
+                            </article>
+<article class="review-list-card">
+                                <img class="review-image" src="img/REVIEW_31.png" alt="포그베일 원데이 그레이 착용 후기">
+                                <img class="review-stars" src="img/Star_review_5.svg" alt="별점 5점">
+                                <h3>포그베일 원데이 그레이</h3>
+                                <p class="review-copy">브라운이랑 그레이 두 가지 컬러가 있는데...</p>
+                                <p class="review-date">임** 2026-10-13</p>
+                            </article>
+</section>
+<p class="review-empty" id="review-empty">검색 조건에 맞는 리뷰가 없습니다.</p>
+<nav class="review-pagination" id="review-pagination" aria-label="리뷰 페이지 선택"></nav>
+</div>
+</main>
+<footer class="site-footer">
+            <div class="site-footer-inner">
+                <div class="site-footer-main">
+                    <section class="footer-company" aria-labelledby="footer-company-title">
+                        <h2 id="footer-company-title">COMPANY INFO</h2>
+                        <dl class="footer-company-info">
+                            <div><dt>대표자(성명)</dt><dd>송계진</dd></div>
+                            <div><dt>개인정보보호책임자</dt><dd>송광섭</dd></div>
+                            <div><dt>상호(법인명)</dt><dd>(주)렌즈미</dd></div>
+                            <div><dt>호스팅제공자</dt><dd>(주)비엠아이티</dd></div>
+                            <div><dt>사업자등록번호</dt><dd>132-86-07546</dd></div>
+                            <div><dt>사업자 정보확인</dt><dd>통신판매업 신고 2017-경기구리-0159 </dd></div>
+                            <div><dt>주소</dt><dd>경기도 구리시 아차산로 499(교문동, 중앙하이츠티움)비동 3층 302호</dd></div>
+                        </dl>
+                        <p class="footer-notice">
+                            콘택트렌즈는 의료기기로 온라인에서 예약 후, 오프라인 예약 매장에서 결제 및 수령 가능합니다..<br>
+                            렌즈미 제품과 관련된 모든 디자인, 이미지, 문구, 콘텐츠 등에 대한 저작권은 렌즈미에 있으며,<br>
+                            허가 없이 무단 사용, 복제, 도용 시 저작권법에 의거하여 민/형사상의 처벌을 받을 수 있습니다.<br>
+                            렌즈미는 의료기사 등에 관한 법률에 따라 온라인 판매가 이루어지지 않습니다.
+                        </p>
+                        <p class="footer-main-phone">렌즈미 본사 대표전화 1577-2160</p>
+                        <div class="footer-contact">
+                            <p>OPEN : AM 10:00 ~ PM 17:00</p>
+                            <p>LUNCH : PM 12:00 ~ PM 13:00</p>
+                            <p>SAT/HOLIDAY OFF</p>
+                            <p>제휴문의 : marketing@lens-me.com</p>
+                            <p>대표전화 : 1577-2160</p>
+                        </div>
+                    </section>
+                    <section class="footer-social" aria-labelledby="footer-social-title">
+                        <a class="footer-brand" href="#" aria-label="렌즈미 홈">LENS ME</a>
+                        <h2 id="footer-social-title">SOCIAL MEDIA</h2>
+                        <div class="footer-social-links">
+                            <a href="#" aria-label="Instagram"><img src="img/lnstagram_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Blog"><img src="img/blog_icon.svg" alt=""></a>
+                            <a href="#" aria-label="YouTube"><img src="img/youtube_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Facebook"><img src="img/facebook_icon.svg" alt=""></a>
+                            <a href="#" aria-label="KakaoTalk"><img src="img/talk_.svg" alt=""></a>
+                        </div>
+                        <p class="footer-copyright">Copyright© 렌즈미. All rights reserved</p>
+                    </section>
+                </div>
+                <nav class="footer-legal-links" aria-label="관련 정책">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                    <a href="#">상품교환안내</a>
+                </nav>
+            </div>
+        </footer>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const list=document.getElementById('review-list');
+ const cards=Array.from(list.querySelectorAll('.review-list-card'));
+ const search=document.getElementById('review-search-input');
+ const sort=document.getElementById('review-sort');
+ const count=document.getElementById('review-count');
+ const empty=document.getElementById('review-empty');
+ const pagination=document.getElementById('review-pagination');
+ const filters=Array.from(document.querySelectorAll('.review-filter button'));
+ let rating='all',page=1;
+ const pageSize=12;
+ function dateOf(card){const m=(card.querySelector('.review-date')?.textContent||'').match(/\d{4}-\d{2}-\d{2}/);return m?new Date(m[0]).getTime():0}
+ function starsOf(card){return (card.querySelector('.review-stars')?.alt||'').includes('4점')?4:5}
+ function getVisible(){
+  const q=search.value.trim().toLowerCase();
+  return cards.filter(card=>{
+   const text=card.textContent.toLowerCase();
+   return (!q||text.includes(q))&&(rating==='all'||starsOf(card)===Number(rating));
+  }).sort((a,b)=>{
+   if(sort.value==='oldest')return dateOf(a)-dateOf(b);
+   if(sort.value==='rating')return starsOf(b)-starsOf(a)||dateOf(b)-dateOf(a);
+   return dateOf(b)-dateOf(a);
+  });
+ }
+ function render(){
+  const visible=getVisible(),pages=Math.max(1,Math.ceil(visible.length/pageSize));
+  page=Math.min(page,pages);count.textContent=visible.length;
+  cards.forEach(card=>{card.hidden=true});
+  visible.forEach((card,i)=>{card.hidden=!(i>=(page-1)*pageSize&&i<page*pageSize)});
+  empty.style.display=visible.length?'none':'block';
+  pagination.replaceChildren();
+  if(pages<=1)return;
+  function add(label,target,disabled,active){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=!!disabled;if(active)b.classList.add('is-active');b.addEventListener('click',()=>{page=target;render();document.querySelector('.review-page').scrollIntoView({behavior:'smooth',block:'start'})});pagination.appendChild(b)}
+  add('‹',Math.max(1,page-1),page===1,false);
+  for(let n=1;n<=pages;n++)add(String(n),n,false,n===page);
+  add('›',Math.min(pages,page+1),page===pages,false);
+ }
+ filters.forEach(button=>button.addEventListener('click',()=>{rating=button.dataset.rating;page=1;filters.forEach(b=>b.classList.toggle('is-active',b===button));render()}));
+ search.addEventListener('input',()=>{page=1;render()});
+ sort.addEventListener('change',()=>{page=1;render()});
+ render();
+});
+</script>
+</body>
+</html>

@@ -13,12 +13,9 @@
 <style>
 .review-page{padding:58px 0 110px;background:#fff;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
 .review-page-inner{width:min(92%,1480px);margin:0 auto}
-.review-page-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:42px;color:#8b849b;font-size:13px}
-.review-page-breadcrumb a{color:inherit;text-decoration:none}
 .review-page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:28px;border-bottom:1px solid #e9e5ef}
 .review-page-eyebrow{margin:0 0 10px;color:#8b78b5;font-size:13px;font-weight:700;letter-spacing:.12em}
-.review-page-heading h1{margin:0;color:#292536;font-size:clamp(30px,3vw,44px);font-weight:600;letter-spacing:-.04em}
-.review-page-description{margin:12px 0 0;color:#777180;font-size:15px;line-height:1.6}
+.review-page-description{margin:12px 0 0;color:#777180;font-size:22px;line-height:1.7}
 .review-write-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:132px;height:46px;padding:0 22px;border:1px solid #7863a8;border-radius:999px;background:#7863a8;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .review-write-link:hover{background:#fff;color:#7863a8}
 .review-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 22px}
@@ -34,18 +31,18 @@
 .review-filter button.is-active{border-color:#7863a8;background:#7863a8;color:#fff}
 .review-list-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 22px}
 .review-list-card{min-width:0}
+.review-list-card.review-featured-card{grid-column:span 2}
+.review-list-card.review-featured-card .review-image{aspect-ratio:16/9;object-fit:cover}
+.review-heading-copy{flex:1}
+
 .review-list-card .review-image{display:block;width:100%;aspect-ratio:1/1;border-radius:18px;object-fit:cover;background:#f5f1fa}
 .review-list-card .review-stars{display:block;width:118px;height:20px;max-width:75%;margin:18px 0 9px;object-fit:contain;object-position:left center}
 .review-list-card h3{overflow:hidden;margin:0 0 7px;color:#292536;font-size:16px;font-weight:600;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
 .review-list-card .review-copy{display:-webkit-box;overflow:hidden;margin:0 0 10px;color:#625e6a;font-size:14px;line-height:1.55;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:43px}
 .review-list-card .review-date{margin:0;color:#9993a1;font-size:12px}
 .review-empty{display:none;padding:90px 20px;color:#8b849b;text-align:center}
-.review-pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:56px}
-.review-pagination button{min-width:34px;height:34px;padding:0 8px;border:0;border-radius:50%;background:transparent;color:#625e6a;font:500 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
-.review-pagination button.is-active{background:#7863a8;color:#fff}
-.review-pagination button:disabled{opacity:.35;cursor:default}
 @media(max-width:1024px){.review-list-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}}
-@media(max-width:700px){.review-page{padding:34px 0 70px}.review-page-breadcrumb{margin-bottom:28px}.review-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:22px}.review-write-link{min-width:116px;height:42px}.review-summary{margin:26px 0 18px}.review-controls{flex-wrap:wrap}.review-search{flex-basis:100%;max-width:none}.review-filter{flex:1}.review-filter button{flex:1;padding:0 10px}.review-select{flex:1;min-width:0}.review-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.review-list-card .review-image{border-radius:13px}.review-list-card .review-stars{width:94px;height:17px;margin:12px 0 7px}.review-list-card h3{font-size:13px}.review-list-card .review-copy{font-size:12px;min-height:37px}.review-list-card .review-date{font-size:11px}.review-pagination{margin-top:38px}}
+@media(max-width:700px){.review-page{padding:34px 0 70px}.review-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:22px}.review-page-description{font-size:19px}.review-list-card.review-featured-card{grid-column:span 2}.review-list-card.review-featured-card .review-image{aspect-ratio:16/9}.review-write-link{min-width:116px;height:42px}.review-summary{margin:26px 0 18px}.review-controls{flex-wrap:wrap}.review-search{flex-basis:100%;max-width:none}.review-filter{flex:1}.review-filter button{flex:1;padding:0 10px}.review-select{flex:1;min-width:0}.review-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.review-list-card .review-image{border-radius:13px}.review-list-card .review-stars{width:94px;height:17px;margin:12px 0 7px}.review-list-card h3{font-size:13px}.review-list-card .review-copy{font-size:12px;min-height:37px}.review-list-card .review-date{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.review-write-link{transition:none}}
 </style>
 </head>
@@ -121,12 +118,11 @@
                         </header>
 <main class="review-page">
 <div class="review-page-inner">
-<nav class="review-page-breadcrumb" aria-label="현재 위치"><a href="index.html">HOME</a><span>/</span><span>REVIEW</span></nav>
 <div class="review-page-heading">
-<div><p class="review-page-eyebrow">LENS ME REVIEW</p><h1>REVIEW</h1><p class="review-page-description">렌즈미와 함께한 생생한 착용 후기를 확인해 보세요.</p></div>
+<div class="review-heading-copy"><p class="review-page-description">렌즈미와 함께한 생생한 착용 후기를 확인해 보세요.</p></div>
 <a class="review-write-link" href="login.html">리뷰 작성하기</a>
 </div>
-<div class="review-summary"><strong>전체 리뷰 <span id="review-count">30</span></strong><div class="review-filter" role="group" aria-label="리뷰 종류"><button type="button" class="is-active" data-rating="all">전체</button><button type="button" data-rating="5">별점 5점</button><button type="button" data-rating="4">별점 4점</button></div></div>
+<div class="review-summary"><strong>전체리뷰 <span id="review-count">10,889</span></strong><div class="review-filter" role="group" aria-label="리뷰 종류"><button type="button" class="is-active" data-rating="all">전체</button><button type="button" data-rating="5">별점 5점</button><button type="button" data-rating="4">별점 4점</button></div></div>
 <div class="review-controls">
 <label class="review-search"><input id="review-search-input" type="search" placeholder="상품명 또는 리뷰 내용 검색" aria-label="상품명 또는 리뷰 내용 검색"></label>
 <select class="review-select" id="review-sort" aria-label="리뷰 정렬"><option value="newest">최신순</option><option value="oldest">오래된순</option><option value="rating">별점 높은순</option></select>
@@ -223,7 +219,7 @@
                                 <p class="review-copy">렌즈미싸우자는거예요?</p>
                                 <p class="review-date">최** 2026-10-26</p>
                             </article>
-<article class="review-list-card">
+<article class="review-list-card review-featured-card">
                                 <img class="review-image" src="img/REVIEW_14.png" alt="포그베일 그레이 착용 후기">
                                 <img class="review-stars" src="img/Star_review_4.svg" alt="별점 4점">
                                 <h3>포그베일 그레이</h3>
@@ -344,7 +340,6 @@
                             </article>
 </section>
 <p class="review-empty" id="review-empty">검색 조건에 맞는 리뷰가 없습니다.</p>
-<nav class="review-pagination" id="review-pagination" aria-label="리뷰 페이지 선택"></nav>
 </div>
 </main>
 <footer class="site-footer">
@@ -405,10 +400,8 @@ document.addEventListener('DOMContentLoaded',function(){
  const sort=document.getElementById('review-sort');
  const count=document.getElementById('review-count');
  const empty=document.getElementById('review-empty');
- const pagination=document.getElementById('review-pagination');
  const filters=Array.from(document.querySelectorAll('.review-filter button'));
- let rating='all',page=1;
- const pageSize=12;
+ let rating='all';
  function dateOf(card){const m=(card.querySelector('.review-date')?.textContent||'').match(/\d{4}-\d{2}-\d{2}/);return m?new Date(m[0]).getTime():0}
  function starsOf(card){return (card.querySelector('.review-stars')?.alt||'').includes('4점')?4:5}
  function getVisible(){
@@ -423,21 +416,14 @@ document.addEventListener('DOMContentLoaded',function(){
   });
  }
  function render(){
-  const visible=getVisible(),pages=Math.max(1,Math.ceil(visible.length/pageSize));
-  page=Math.min(page,pages);count.textContent=visible.length;
-  cards.forEach(card=>{card.hidden=true});
-  visible.forEach((card,i)=>{card.hidden=!(i>=(page-1)*pageSize&&i<page*pageSize)});
+  const visible=getVisible();
+  count.textContent='10,889';
+  cards.forEach(card=>{card.hidden=!visible.includes(card)});
   empty.style.display=visible.length?'none':'block';
-  pagination.replaceChildren();
-  if(pages<=1)return;
-  function add(label,target,disabled,active){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=!!disabled;if(active)b.classList.add('is-active');b.addEventListener('click',()=>{page=target;render();document.querySelector('.review-page').scrollIntoView({behavior:'smooth',block:'start'})});pagination.appendChild(b)}
-  add('‹',Math.max(1,page-1),page===1,false);
-  for(let n=1;n<=pages;n++)add(String(n),n,false,n===page);
-  add('›',Math.min(pages,page+1),page===pages,false);
  }
- filters.forEach(button=>button.addEventListener('click',()=>{rating=button.dataset.rating;page=1;filters.forEach(b=>b.classList.toggle('is-active',b===button));render()}));
- search.addEventListener('input',()=>{page=1;render()});
- sort.addEventListener('change',()=>{page=1;render()});
+ filters.forEach(button=>button.addEventListener('click',()=>{rating=button.dataset.rating;filters.forEach(b=>b.classList.toggle('is-active',b===button));render()}));
+ search.addEventListener('input',render);
+ sort.addEventListener('change',render);
  render();
 });
 </script>

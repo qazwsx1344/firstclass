@@ -911,3 +911,66 @@
 @media(max-width:680px){
   .franchise-cost-placeholder{height:240px!important}
 }
+
+
+/* 요청 수정: 체크박스는 입력 전에도 직접 선택 가능 */
+.franchise-inquiry-form .franchise-consent{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  cursor:pointer!important;
+}
+.franchise-inquiry-form .franchise-consent input[type="checkbox"]{
+  display:inline-block!important;
+  flex:0 0 18px!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  margin:0!important;
+  padding:0!important;
+  accent-color:#7863a8!important;
+  opacity:1!important;
+  cursor:pointer!important;
+  appearance:auto!important;
+  -webkit-appearance:checkbox!important;
+}
+.franchise-inquiry-form .franchise-consent span{cursor:pointer!important}
+
+/* HERO 오른쪽 여백 제거: 배너 이미지 레이어를 뷰포트 전체 폭으로 확장 */
+.franchise-hero .franchise-inner{
+  width:100%!important;
+  max-width:none!important;
+}
+.franchise-hero-grid{
+  position:absolute!important;
+  top:0!important;
+  bottom:0!important;
+  left:50%!important;
+  right:auto!important;
+  width:100vw!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translateX(-50%)!important;
+}
+.franchise-hero-image{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+}
+.franchise-hero-image::after{display:none!important;content:none!important}
+.franchise-hero-image img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}

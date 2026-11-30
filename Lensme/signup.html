@@ -8,141 +8,171 @@
 <link rel="stylesheet" href="../css/default.css">
 <link rel="stylesheet" href="../font/css/pretendardvariable.css">
 <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/subpage.css">
 <style>
-.signup-page{
-  display:flex;
-  min-height:100vh;
-  flex-direction:column;
-  justify-content:space-between;
-  background:#fff;
-  color:#292536;
-  font-family:"Pretendard Variable",Pretendard,sans-serif;
-}
-.signup-main{
-  width:min(720px,calc(100% - 40px));
-  margin:0 auto;
-  padding:54px 0 70px;
-}
-.signup-heading{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  margin-bottom:28px;
-}
-.signup-heading h1{
-  margin:0;
-  color:#292536;
-  font-size:30px;
-  font-weight:700;
-  line-height:1.25;
-  letter-spacing:-.04em;
-}
-.signup-heading p{
-  margin:0;
-  color:#77717f;
-  font-size:15px;
-  font-weight:400;
-  line-height:1.5;
-}
-.signup-methods{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-.signup-methods h2{
-  margin:0;
-  color:#292536;
-  font-size:16px;
-  font-weight:700;
-  line-height:1.4;
-}
-.signup-social{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.signup-button{
-  display:flex;
-  width:100%;
-  min-height:48px;
-  align-items:center;
-  justify-content:center;
-  border:0;
-  border-radius:6px;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:500;
-  line-height:1.4;
-  text-align:center;
-  text-decoration:none;
-  cursor:pointer;
-  transition:filter .18s ease,transform .18s ease;
-}
+.signup-main{width:min(720px,calc(100% - 40px));min-height:440px;margin:0 auto;padding:64px 0 88px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.signup-heading{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
+.signup-heading h1{margin:0;color:#292536;font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.04em}
+.signup-heading p{margin:0;color:#77717f;font-size:15px;line-height:1.5}
+.signup-methods{display:flex;flex-direction:column;gap:12px}
+.signup-methods h2{margin:0;color:#292536;font-size:16px;font-weight:700;line-height:1.4}
+.signup-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.signup-button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border:0;border-radius:6px;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;transition:filter .18s ease,transform .18s ease}
 .signup-button:hover{filter:brightness(.97)}
 .signup-button:active{transform:scale(.99)}
 .signup-button:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
 .signup-button-kakao{background:#fee500;color:#191600}
 .signup-button-naver{background:#03c75a;color:#fff}
-.signup-button-normal{margin-top:0;background:#9871d1;color:#fff}
-.signup-footer{
-  display:flex;
-  min-height:70px;
-  align-items:center;
-  justify-content:center;
-  padding:18px 20px;
-  background:#f7f5f9;
-  color:#77717f;
-  font-size:12px;
-  line-height:1.5;
-  text-align:center;
-}
-.signup-footer-links{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:0 18px;
-}
-.signup-footer a{color:inherit;text-decoration:none}
-.signup-footer a:hover{text-decoration:underline}
+.signup-button-normal{background:#9871d1;color:#fff}
 @media(max-width:600px){
-  .signup-main{width:calc(100% - 40px);padding:44px 0 56px}
-  .signup-heading{gap:8px;margin-bottom:26px}
-  .signup-heading h1{font-size:27px}
-  .signup-heading p{font-size:14px}
-  .signup-social{grid-template-columns:1fr;gap:10px}
-  .signup-button{min-height:48px}
-  .signup-footer{min-height:64px;font-size:11px}
-  .signup-footer-links{gap:6px 12px}
+ .signup-main{width:calc(100% - 40px);min-height:400px;padding:46px 0 64px}
+ .signup-heading{gap:8px;margin-bottom:26px}
+ .signup-heading h1{font-size:27px}
+ .signup-heading p{font-size:14px}
+ .signup-social{grid-template-columns:1fr;gap:10px}
+ .signup-button{min-height:48px}
 }
-@media(prefers-reduced-motion:reduce){
-  .signup-button{transition:none}
-}
+@media(prefers-reduced-motion:reduce){.signup-button{transition:none}}
 </style>
 </head>
 <body>
-<div class="signup-page">
-  <main class="signup-main">
-    <section class="signup-heading" aria-labelledby="signup-title">
-      <h1 id="signup-title">회원가입</h1>
-      <p>렌즈미 회원이 되어 다양한 혜택을 만나보세요.</p>
-    </section>
-    <section class="signup-methods" aria-labelledby="signup-method-title">
-      <h2 id="signup-method-title">간편 회원가입</h2>
-      <div class="signup-social">
-        <a class="signup-button signup-button-kakao" href="https://www.lens-me.com/shop/member_intro.php">카카오로 회원가입</a>
-        <a class="signup-button signup-button-naver" href="https://www.lens-me.com/shop/member_intro.php">네이버로 회원가입</a>
-      </div>
-      <a class="signup-button signup-button-normal" href="https://www.lens-me.com/shop/member.php">일반 회원가입</a>
-    </section>
-  </main>
-  <footer class="signup-footer">
-    <nav class="signup-footer-links" aria-label="하단 메뉴">
-      <a href="https://www.lens-me.com/shop/member_intro.php">이용약관</a>
-      <a href="https://www.lens-me.com/shop/member.php">개인정보처리방침</a>
-      <a href="https://www.lens-me.com/">고객센터</a>
-    </nav>
-  </footer>
+<div id="wrap">
+<header class="site-header">
+<div class="header-inner">
+<div class="header-top">
+<div class="header-utility">
+<a class="welcome" href="welcome.html" aria-label="Welcome 혜택 페이지">welcome!</a>
+<a href="#" class="search-open-button" aria-label="검색 열기">검색</a>
+<a href="#">고객센터</a><a href="#">로그인/마이페이지</a><a href="#">장바구니</a>
 </div>
+<a class="header-logo" href="index.html" aria-label="렌즈미 홈"><img src="img/logo_new%202.svg" alt="렌즈미"></a>
+<button class="mobile-search-button" type="button" aria-label="검색 열기"><span class="search-icon" aria-hidden="true"></span></button>
+<button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span class="sr-only">메뉴 열기</span></button>
+</div>
+<nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+<div class="nav-item"><a href="#" aria-expanded="false">렌즈</a><ul class="nav-submenu"><li><a href="all.html?tab=all">전체</a></li><li><a href="all.html?tab=best">BEST/NEW</a></li><li><a href="all.html?tab=period">주기별</a></li><li><a href="all.html?tab=function">기능별</a></li><li><a href="all.html?tab=series">시리즈별</a></li></ul></div>
+<div class="nav-item nav-highlight"><a href="#" aria-expanded="false">나만의 렌즈 찾기</a><ul class="nav-submenu"><li><a href="finder.html">나만의 렌즈 찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">온라인 전용</a><ul class="nav-submenu"><li><a href="online.html">온라인 전용 렌즈</a></li><li><a href="#">온라인 전용 혜택</a></li></ul></div>
+<div class="nav-item"><a href="store.html" aria-expanded="false">매장찾기</a><ul class="nav-submenu"><li><a href="store.html">매장찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">EVENT</a><ul class="nav-submenu"><li><a href="event.html">쿠폰</a></li><li><a href="#">할인</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">브랜드</a><ul class="nav-submenu"><li><a href="brand.html">렌즈미 소개</a></li><li><a href="#">렌즈미 뉴스</a></li><li><a href="#">Dr. 렌즈미</a></li></ul></div>
+</nav>
+</div>
+</header>
+<main class="signup-main">
+  <section class="signup-heading" aria-labelledby="signup-title">
+    <h1 id="signup-title">회원가입</h1>
+    <p>렌즈미 회원이 되어 다양한 혜택을 만나보세요.</p>
+  </section>
+  <section class="signup-methods" aria-labelledby="signup-method-title">
+    <h2 id="signup-method-title">간편 회원가입</h2>
+    <div class="signup-social">
+      <a class="signup-button signup-button-kakao" href="https://www.lens-me.com/shop/member_intro.php">카카오로 회원가입</a>
+      <a class="signup-button signup-button-naver" href="https://www.lens-me.com/shop/member_intro.php">네이버로 회원가입</a>
+    </div>
+    <a class="signup-button signup-button-normal" href="https://www.lens-me.com/shop/member.php">일반 회원가입</a>
+  </section>
+</main>
+<footer class="site-footer">
+            <div class="site-footer-inner">
+                <div class="site-footer-main">
+                    <section class="footer-company" aria-labelledby="footer-company-title">
+                        <h2 id="footer-company-title">COMPANY INFO</h2>
+                        <dl class="footer-company-info">
+                            <div><dt>대표자(성명)</dt><dd>송계진</dd></div>
+                            <div><dt>개인정보보호책임자</dt><dd>송광섭</dd></div>
+                            <div><dt>상호(법인명)</dt><dd>(주)렌즈미</dd></div>
+                            <div><dt>호스팅제공자</dt><dd>(주)비엠아이티</dd></div>
+                            <div><dt>사업자등록번호</dt><dd>132-86-07546</dd></div>
+                            <div><dt>사업자 정보확인</dt><dd>통신판매업 신고 2017-경기구리-0159 </dd></div>
+                            <div><dt>주소</dt><dd>경기도 구리시 아차산로 499(교문동, 중앙하이츠티움)비동 3층 302호</dd></div>
+                        </dl>
+                        <p class="footer-notice">
+                            콘택트렌즈는 의료기기로 온라인에서 예약 후, 오프라인 예약 매장에서 결제 및 수령 가능합니다..<br>
+                            렌즈미 제품과 관련된 모든 디자인, 이미지, 문구, 콘텐츠 등에 대한 저작권은 렌즈미에 있으며,<br>
+                            허가 없이 무단 사용, 복제, 도용 시 저작권법에 의거하여 민/형사상의 처벌을 받을 수 있습니다.<br>
+                            렌즈미는 의료기사 등에 관한 법률에 따라 온라인 판매가 이루어지지 않습니다.
+                        </p>
+                        <p class="footer-main-phone">렌즈미 본사 대표전화 1577-2160</p>
+                        <div class="footer-contact">
+                            <p>OPEN : AM 10:00 ~ PM 17:00</p>
+                            <p>LUNCH : PM 12:00 ~ PM 13:00</p>
+                            <p>SAT/HOLIDAY OFF</p>
+                            <p>제휴문의 : marketing@lens-me.com</p>
+                            <p>대표전화 : 1577-2160</p>
+                        </div>
+                    </section>
+                    <section class="footer-social" aria-labelledby="footer-social-title">
+                        <a class="footer-brand" href="#" aria-label="렌즈미 홈">LENS ME</a>
+                        <h2 id="footer-social-title">SOCIAL MEDIA</h2>
+                        <div class="footer-social-links">
+                            <a href="#" aria-label="Instagram"><img src="img/lnstagram_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Blog"><img src="img/blog_icon.svg" alt=""></a>
+                            <a href="#" aria-label="YouTube"><img src="img/youtube_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Facebook"><img src="img/facebook_icon.svg" alt=""></a>
+                            <a href="#" aria-label="KakaoTalk"><img src="img/talk_.svg" alt=""></a>
+                        </div>
+                        <p class="footer-copyright">Copyright© 렌즈미. All rights reserved</p>
+                    </section>
+                </div>
+                <nav class="footer-legal-links" aria-label="관련 정책">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                    <a href="#">상품교환안내</a>
+                </nav>
+            </div>
+        </footer>
+<aside class="floating-category" aria-label="빠른 메뉴">
+            <a class="floating-category-button" href="#" aria-label="가상피팅">
+                <div class="floating-category-circle">
+                    <img src="img/imagine_icon.svg" alt="">
+                    <span>가상피팅</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="#" aria-label="안경 쇼핑">
+                <div class="floating-category-circle">
+                    <img src="img/Glasses_icon.svg" alt="">
+                    <span>안경쇼핑</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="franchise.html" aria-label="가맹안내">
+                <div class="floating-category-circle">
+                    <img src="img/Shopping_icon.svg" alt="">
+                    <span>가맹안내</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="#" aria-label="카톡 상담">
+                <div class="floating-category-circle">
+                    <img src="img/Counseling_icon.svg" alt="">
+                    <span>카톡 상담</span>
+                </div>
+            </a>
+        </aside>
+</div>
+<div class="search-overlay" id="site-search" aria-hidden="true">
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <section class="search-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <button class="search-close-button" type="button" aria-label="검색창 닫기" data-search-close><span></span><span></span></button>
+    <div class="search-panel-inner">
+      <form class="search-form" role="search">
+        <label class="sr-only" for="site-search-input">검색어 입력</label>
+        <input id="site-search-input" type="search" placeholder="무엇을 찾고 계신가요?" autocomplete="off">
+        <button class="search-submit" type="submit" aria-label="검색어 입력"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <section class="recent-searches" aria-labelledby="recent-search-title">
+        <div class="recent-search-heading"><h2 id="recent-search-title">최근 검색어</h2><button class="recent-search-clear" type="button" hidden>전체 삭제</button></div>
+        <div class="recent-search-list" aria-live="polite"><p>검색어가 없습니다.</p></div>
+      </section>
+      <section class="popular-searches" aria-labelledby="popular-search-title">
+        <h2 id="popular-search-title">인기 검색어</h2>
+        <div class="popular-search-list">
+          <button type="button">루미문</button><button type="button">크림앤스윗</button><button type="button">글림엣지</button><button type="button">클로아</button><button type="button">미니블</button><button type="button">고윤정렌즈</button><button type="button">클리어</button><button type="button">유스</button><button type="button">악마 원데이</button><button type="button">빅클로링</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+<script src="js/subpage.js" defer></script>
+<script src="js/search.js" defer></script>
 </body>
 </html>

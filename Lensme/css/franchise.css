@@ -1070,19 +1070,3 @@
     background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 68%,rgba(255,255,255,.4) 100%)!important;
   }
 }
-
-/* HERO 배너 이미지 확대 비율 조정 */
-.franchise-hero-image img{
-  left:auto!important;
-  right:0!important;
-  width:auto!important;
-  max-width:65%!important;
-  height:100%!important;
-  object-fit:contain!important;
-  object-position:right center!important;
-}
-@media(max-width:680px){
-  .franchise-hero-image img{
-    max-width:72%!important;
-  }
-}

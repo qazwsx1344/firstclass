@@ -11,13 +11,12 @@
 <link rel="stylesheet" href="css/subpage.css">
 <style>
 .signup-main{width:min(720px,calc(100% - 40px));min-height:440px;margin:0 auto;padding:64px 0 88px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.signup-heading{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
-.signup-heading h1{margin:0;color:#292536;font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.04em}
-.signup-heading p{margin:0;color:#77717f;font-size:15px;line-height:1.5}
-.signup-methods{display:flex;flex-direction:column;gap:12px}
-.signup-methods h2{margin:0;color:#292536;font-size:16px;font-weight:700;line-height:1.4}
-.signup-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.signup-button{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;border:0;border-radius:6px;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;transition:filter .18s ease,transform .18s ease}
+.signup-heading{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.signup-heading h1{margin:0;color:#292536;font-size:34px;font-weight:700;line-height:1.25;letter-spacing:-.04em}
+.signup-methods{display:flex;flex-direction:column;gap:16px}
+.signup-methods h2{margin:0;color:#292536;font-size:18px;font-weight:700;line-height:1.4}
+.signup-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.signup-button{display:flex;width:100%;min-height:62px;align-items:center;justify-content:center;border:0;border-radius:8px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;transition:filter .18s ease,transform .18s ease}
 .signup-button:hover{filter:brightness(.97)}
 .signup-button:active{transform:scale(.99)}
 .signup-button:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
@@ -26,11 +25,10 @@
 .signup-button-normal{background:#9871d1;color:#fff}
 @media(max-width:600px){
  .signup-main{width:calc(100% - 40px);min-height:400px;padding:46px 0 64px}
- .signup-heading{gap:8px;margin-bottom:26px}
- .signup-heading h1{font-size:27px}
- .signup-heading p{font-size:14px}
- .signup-social{grid-template-columns:1fr;gap:10px}
- .signup-button{min-height:48px}
+ .signup-heading{gap:8px;margin-bottom:32px}
+ .signup-heading h1{font-size:30px}
+ .signup-social{grid-template-columns:1fr;gap:12px}
+ .signup-button{min-height:58px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.signup-button{transition:none}}
 </style>
@@ -62,7 +60,6 @@
 <main class="signup-main">
   <section class="signup-heading" aria-labelledby="signup-title">
     <h1 id="signup-title">회원가입</h1>
-    <p>렌즈미 회원이 되어 다양한 혜택을 만나보세요.</p>
   </section>
   <section class="signup-methods" aria-labelledby="signup-method-title">
     <h2 id="signup-method-title">간편 회원가입</h2>

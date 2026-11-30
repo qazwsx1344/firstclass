@@ -2604,3 +2604,25 @@ body:has(#wrap) .site-header{
 @media(max-width:1024px){
  body:has(#wrap) #wrap{padding-top:72px}
 }
+
+
+/* Virtual fitting app guide modal */
+.ar-guide-overlay{position:fixed;inset:0;z-index:12000;display:none;align-items:center;justify-content:center;padding:20px}
+.ar-guide-overlay.is-open{display:flex}
+.ar-guide-backdrop{position:absolute;inset:0;border:0;background:rgba(20,18,24,.48);cursor:pointer}
+.ar-guide-dialog{position:relative;z-index:1;width:min(900px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:22px;padding:42px 44px 34px;box-shadow:0 18px 60px rgba(0,0,0,.18);text-align:center}
+.ar-guide-close{position:absolute;right:18px;top:12px;border:0;background:transparent;font-size:32px;line-height:1;cursor:pointer;color:#333}
+.ar-guide-title{margin:0;font-size:20px;font-weight:600;line-height:1.5;color:#231f20}
+.ar-guide-description{margin:8px 0 24px;font-size:15px;color:#666;line-height:1.6}
+.ar-guide-tabs{display:flex;justify-content:center;gap:0;border-bottom:1px solid #e9e6e8;margin:0 auto 18px;max-width:520px}
+.ar-guide-tabs button{flex:1;padding:14px 10px;border:0;border-bottom:2px solid transparent;background:#fff;font:inherit;font-size:16px;color:#888;cursor:pointer}
+.ar-guide-tabs button.is-active{border-color:#231f20;color:#231f20;font-weight:600}
+.ar-guide-visual{height:320px;display:flex;justify-content:center;align-items:center;background:#faf9fa;border-radius:14px;overflow:hidden}
+.ar-phone{width:150px;height:270px;border:7px solid #29272b;border-radius:25px;background:#29272b;padding:7px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.ar-phone-screen{height:100%;border-radius:15px;background:linear-gradient(160deg,#f4eaf0,#fff 58%,#e8dfe7);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px;color:#282329}
+.ar-app-mark{font-size:12px;letter-spacing:2px;font-weight:700}
+.ar-phone-lens{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5c413e 0 28%,#a47d77 30% 43%,#d6b7ad 46% 60%,#eee1dc 62%);box-shadow:0 4px 14px #bca8a8}
+.ar-phone-screen b{font-size:11px}
+.ar-phone-screen small{font-size:9px;line-height:1.5}
+@media(max-width:600px){.ar-guide-dialog{padding:38px 16px 18px;border-radius:18px}.ar-guide-title{font-size:17px}.ar-guide-description{font-size:13px}.ar-guide-tabs button{font-size:13px;padding:12px 5px}.ar-guide-visual{height:270px}.ar-phone{transform:scale(.88)}}
+

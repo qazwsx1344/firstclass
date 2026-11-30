@@ -20,8 +20,9 @@ body {
 }
 
 .site-header {
-    position: relative;
-    z-index: 20;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     width: 100%;
     min-height: 120px;
     padding: 12px 20px;

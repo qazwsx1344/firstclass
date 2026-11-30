@@ -702,7 +702,7 @@
             </div>
         </footer>
         <aside class="floating-category" aria-label="빠른 메뉴">
-            <a class="floating-category-button" href="#" aria-label="가상피팅">
+            <a class="floating-category-button" href="#" aria-label="가상피팅" data-ar-open>
                 <div class="floating-category-circle">
                     <img src="img/imagine_icon.svg" alt="">
                     <span>가상피팅</span>
@@ -729,7 +729,26 @@
         </aside>
 
     </div>
-    <div class="search-overlay" id="site-search" aria-hidden="true">
+
+    <div class="ar-guide-overlay" id="ar-guide" aria-hidden="true">
+      <button class="ar-guide-backdrop" type="button" data-ar-close aria-label="닫기"></button>
+      <section class="ar-guide-dialog" role="dialog" aria-modal="true" aria-labelledby="ar-guide-title">
+        <button class="ar-guide-close" type="button" data-ar-close aria-label="닫기">×</button>
+        <p class="ar-guide-title" id="ar-guide-title">LENS ME(AR)은 앱에서만 이용할 수 있어요.</p>
+        <p class="ar-guide-description">지금 앱을 다운로드하고 모든 기능을 활용해 보세요.</p>
+        <div class="ar-guide-tabs" role="tablist" aria-label="휴대폰 운영체제">
+          <button type="button" class="is-active" role="tab" aria-selected="true" data-ar-tab="android">안드로이드(Android)</button>
+          <button type="button" role="tab" aria-selected="false" data-ar-tab="ios">아이폰(iOS)</button>
+        </div>
+        <div class="ar-guide-visual" data-ar-content="android">
+          <div class="ar-phone"><div class="ar-phone-screen"><span class="ar-app-mark">LENS ME</span><span class="ar-phone-lens"></span><b>나에게 어울리는 렌즈</b><small>앱에서 가상피팅을 경험해 보세요</small></div></div>
+        </div>
+        <div class="ar-guide-visual" data-ar-content="ios" hidden>
+          <div class="ar-phone ar-phone-ios"><div class="ar-phone-screen"><span class="ar-app-mark">LENS ME</span><span class="ar-phone-lens"></span><b>나에게 어울리는 렌즈</b><small>앱에서 가상피팅을 경험해 보세요</small></div></div>
+        </div>
+      </section>
+    </div>
+\n    <div class="search-overlay" id="site-search" aria-hidden="true">
         <div class="search-overlay-backdrop" data-search-close></div>
         <section class="search-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
             <button class="search-close-button" type="button" aria-label="검색창 닫기" data-search-close><span></span><span></span></button>
@@ -1064,5 +1083,21 @@
             }
         });
     </script>
-</body>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const modal=document.getElementById('ar-guide');
+ const open=document.querySelector('[data-ar-open]');
+ if(!modal||!open)return;
+ const close=()=>{modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';open.focus();};
+ open.addEventListener('click',e=>{e.preventDefault();modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
+ modal.querySelectorAll('[data-ar-close]').forEach(btn=>btn.addEventListener('click',close));
+ modal.querySelectorAll('[data-ar-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+  modal.querySelectorAll('[data-ar-tab]').forEach(t=>{const active=t===tab;t.classList.toggle('is-active',active);t.setAttribute('aria-selected',String(active));});
+  modal.querySelectorAll('[data-ar-content]').forEach(panel=>panel.hidden=panel.dataset.arContent!==tab.dataset.arTab);
+ }));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+});
+</script>
+\n</body>
 </html>

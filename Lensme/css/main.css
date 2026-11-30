@@ -2586,3 +2586,7 @@ body.search-is-open{overflow:hidden}
 .recent-search-remove{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;padding:0;border:0;border-radius:50%;background:#F2EFF7;color:#7863A8;font-size:15px;line-height:1;cursor:pointer}
 .recent-search-item:focus-within{border-color:#AC97DC}
 @media(max-width:600px){.recent-search-list{gap:7px}.recent-search-item{padding:6px 9px}}
+
+
+/* Keep the shared header pinned across all Lensme pages, including the home page */
+.site-header{position:sticky!important;top:0!important;z-index:1000!important}

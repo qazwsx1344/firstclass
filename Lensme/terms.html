@@ -32,6 +32,9 @@
  .terms-preview{height:110px;padding:12px}
  .terms-preview.privacy{height:90px}
 }
+.terms-submit{display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;margin-top:10px;border:0;border-radius:8px;background:#9871d1;color:#fff;font:600 16px/1.4 "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.terms-submit:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+@media(max-width:600px){.terms-submit{min-height:54px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -67,6 +70,7 @@
 <div class="terms-preview"><strong>렌즈미 이용약관</strong><p>콘택트렌즈는 의료기기이며 온라인 판매가 제한됩니다. 구매 및 이용 시 안전 수칙과 매장 안내를 확인해 주세요.</p></div>
 <div class="terms-row"><input type="checkbox" id="agree-privacy" class="required-agreement"><label for="agree-privacy">개인정보 수집 및 이용 동의 (필수)</label></div>
 <div class="terms-preview privacy"><strong>개인정보 처리방침</strong><p>회원가입 및 서비스 제공을 위해 필요한 개인정보 항목과 보유 기간을 안내합니다.</p></div>
+<button class="terms-submit" type="button">회원가입</button>
 </section></main>
 <script>
 document.addEventListener("DOMContentLoaded",function(){

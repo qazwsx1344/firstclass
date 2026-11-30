@@ -2655,11 +2655,11 @@ body:has(#wrap) .site-header{
 .lensme-wishlist-heart{
  position:absolute!important;top:10px!important;right:10px!important;z-index:5!important;
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- width:36px!important;height:36px!important;padding:5px!important;
+ width:36px!important;height:36px!important;padding:3px!important;
  border:0!important;border-radius:50%!important;background:transparent!important;
  cursor:pointer!important;transition:transform .18s ease!important;
 }
 .lensme-wishlist-heart img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
 .lensme-wishlist-heart:hover{transform:scale(1.08)!important;background:transparent!important}
 .lensme-wishlist-heart:focus-visible{outline:2px solid #7863A8!important;outline-offset:2px!important}
-@media(max-width:640px){.lensme-wishlist-heart{top:7px!important;right:7px!important;width:32px!important;height:32px!important}}
+@media(max-width:640px){.lensme-wishlist-heart{top:7px!important;right:7px!important;width:32px!important;height:32px!important;padding:3px!important}}

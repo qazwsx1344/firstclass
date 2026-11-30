@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="렌즈미 장바구니에서 예약할 렌즈를 확인하세요.">
+<title>장바구니 | LENS ME</title>
+<link rel="stylesheet" href="../css/default.css"><link rel="stylesheet" href="../font/css/pretendardvariable.css"><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/subpage.css">
+<style>
+.cart-page{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:30px 0 70px;color:#302b36;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.cart-heading{margin-bottom:26px}.cart-heading h1{margin:0 0 10px;font-size:30px;line-height:1.25;letter-spacing:-.04em}.cart-heading p{margin:0;color:#817b87;font-size:14px}
+.cart-steps{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.5vw,30px);padding:18px;border-radius:10px;background:#f7f5f9;margin-bottom:28px}
+.cart-step{display:flex;align-items:center;gap:8px;color:#817b87;font-size:12px;white-space:nowrap}.cart-step b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e3dfe8;color:#817b87;font-size:12px}.cart-step.active{color:#9871d1;font-weight:600}.cart-step.active b{background:#9871d1;color:#fff}.cart-step-separator{color:#b8b1c0;font-size:12px}
+.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.cart-info{padding:16px;border-radius:8px;background:#f7f5f9;margin-bottom:18px}.cart-info strong{display:block;margin-bottom:7px;font-size:14px}.cart-info p{margin:0;color:#817b87;font-size:12px;line-height:1.7}
+.cart-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.cart-list-head h2{margin:0;font-size:18px}.cart-list-tools{display:flex;align-items:center;gap:14px;color:#817b87;font-size:12px}.cart-list-tools label{display:flex;align-items:center;gap:6px;cursor:pointer}.cart-list-tools button,.cart-delete{border:0;background:none;color:#817b87;font:inherit;cursor:pointer}.cart-item{display:grid;grid-template-columns:155px minmax(0,1fr) 90px;gap:18px;align-items:center;padding:18px;border:1px solid #e3dfe8;border-radius:8px;background:#fff;margin-bottom:12px}
+.cart-check{position:absolute;opacity:0}.cart-image-wrap{position:relative;width:155px;height:155px;border-radius:10px;background:#f7f5f9;overflow:hidden}.cart-image-wrap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.cart-image-wrap label{position:absolute;top:10px;left:10px;z-index:1;display:grid;place-items:center;width:21px;height:21px;border:1px solid #d6cfdf;border-radius:4px;background:#fff;cursor:pointer}.cart-image-wrap input:checked+label{background:#9871d1;border-color:#9871d1;color:#fff}.cart-image-wrap input:checked+label:after{content:"✓";font-size:13px}
+.cart-product-info{min-width:0}.cart-product-info h3{margin:0 0 7px;font-size:16px;font-weight:600;line-height:1.4}.cart-product-info p{margin:0 0 5px;color:#817b87;font-size:12px}.cart-product-info .cart-price{margin-top:10px;color:#302b36;font-size:15px;font-weight:700}
+.cart-quantity{display:flex;flex-direction:column;align-items:center;gap:7px}.cart-quantity>span{color:#817b87;font-size:11px}.quantity-control{display:flex;align-items:center;border:1px solid #e3dfe8;border-radius:4px;overflow:hidden}.quantity-control button{width:28px;height:32px;border:0;background:#fff;color:#302b36;font-size:16px;cursor:pointer}.quantity-control output{min-width:22px;text-align:center;font-size:13px}.cart-delete{font-size:11px}
+.cart-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.cart-action{min-height:42px;padding:0 18px;border:1px solid #e3dfe8;border-radius:6px;background:#fff;color:#302b36;font:500 13px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.cart-action:hover{border-color:#9871d1;color:#7863a8}
+.cart-summary{position:sticky;top:20px;padding:20px;border:1px solid #e3dfe8;border-radius:8px;background:#fff}.cart-summary h2{margin:0 0 18px;font-size:18px}.summary-row{display:flex;justify-content:space-between;gap:10px;margin:0 0 14px;font-size:13px}.summary-row span:first-child{color:#817b87}.summary-divider{height:1px;background:#e3dfe8;margin:18px 0}.summary-total-label{margin:0 0 7px;color:#817b87;font-size:12px}.summary-total{margin:0;color:#9871d1;font-size:25px;font-weight:700}.summary-note{margin:10px 0 16px;color:#817b87;font-size:11px}.cart-reserve{width:100%;min-height:48px;border:0;border-radius:6px;background:#9871d1;color:#fff;font:600 14px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}.cart-reserve:hover{background:#8060b5}
+.cart-empty{display:none;padding:64px 20px;border:1px solid #e3dfe8;border-radius:8px;text-align:center}.cart-empty.is-visible{display:block}.cart-empty p{margin:0 0 18px;color:#817b87;font-size:14px}.cart-empty .cart-action{background:#9871d1;color:#fff}
+.cart-item.is-unselected{opacity:.48}.cart-item.is-unselected .cart-product-info{text-decoration:none}
+@media(max-width:900px){.cart-page{width:min(100% - 36px,720px)}.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.cart-summary{order:2}.cart-products{order:1}}
+@media(max-width:600px){.cart-page{width:calc(100% - 32px);padding:26px 0 56px}.cart-heading h1{font-size:26px}.cart-steps{justify-content:space-between;gap:4px;padding:14px 9px}.cart-step{flex-direction:column;gap:5px;font-size:10px}.cart-step-separator{font-size:10px}.cart-item{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px}.cart-image-wrap{grid-row:span 2;width:104px;height:118px}.cart-product-info h3{font-size:14px}.cart-product-info p{font-size:11px}.cart-product-info .cart-price{font-size:14px}.cart-quantity{grid-column:2;flex-direction:row;justify-content:flex-start;gap:8px}.cart-quantity>span{display:none}.quantity-control button{width:26px;height:29px}.cart-delete{margin-left:auto}.cart-list-head{align-items:flex-start;flex-direction:column}.cart-list-tools{width:100%;justify-content:flex-end}.cart-info{padding:13px}.cart-actions{gap:8px}.cart-action{flex:1;padding:0 10px;font-size:12px}.cart-summary{padding:17px}.summary-total{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.cart-action,.cart-reserve{transition:none}}
+</style></head><body>
+<header class="site-header">
+<div class="header-inner">
+<div class="header-top">
+<div class="header-utility">
+<a class="welcome" href="welcome.html" aria-label="Welcome 혜택 페이지">welcome!</a>
+<a href="#" class="search-open-button" aria-label="검색 열기">검색</a>
+<a href="#">고객센터</a><a href="login.html">로그인/마이페이지</a><a href="cart.html" aria-current="page">장바구니</a>
+</div>
+<a class="header-logo" href="index.html" aria-label="렌즈미 홈"><img src="img/logo_new%202.svg" alt="렌즈미"></a>
+<button class="mobile-search-button" type="button" aria-label="검색 열기"><span class="search-icon" aria-hidden="true"></span></button>
+<button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span class="sr-only">메뉴 열기</span></button>
+</div>
+<nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+<div class="nav-item"><a href="#" aria-expanded="false">렌즈</a><ul class="nav-submenu"><li><a href="all.html?tab=all">전체</a></li><li><a href="all.html?tab=best">BEST/NEW</a></li><li><a href="all.html?tab=period">주기별</a></li><li><a href="all.html?tab=function">기능별</a></li><li><a href="all.html?tab=series">시리즈별</a></li></ul></div>
+<div class="nav-item nav-highlight"><a href="#" aria-expanded="false">나만의 렌즈 찾기</a><ul class="nav-submenu"><li><a href="finder.html">나만의 렌즈 찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">온라인 전용</a><ul class="nav-submenu"><li><a href="online.html">온라인 전용 렌즈</a></li><li><a href="#">온라인 전용 혜택</a></li></ul></div>
+<div class="nav-item"><a href="store.html" aria-expanded="false">매장찾기</a><ul class="nav-submenu"><li><a href="store.html">매장찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">EVENT</a><ul class="nav-submenu"><li><a href="event.html">쿠폰</a></li><li><a href="#">할인</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">브랜드</a><ul class="nav-submenu"><li><a href="brand.html">렌즈미 소개</a></li><li><a href="#">렌즈미 뉴스</a></li><li><a href="#">Dr. 렌즈미</a></li></ul></div>
+</nav>
+</div>
+</header>
+<main class="cart-page">
+<div class="cart-heading"><h1>장바구니</h1><p>예약할 렌즈를 확인하고 방문할 매장을 선택해 주세요.</p></div>
+<nav class="cart-steps" aria-label="예약 진행 단계"><div class="cart-step active"><b>1</b><span>장바구니</span></div><span class="cart-step-separator">—</span><div class="cart-step"><b>2</b><span>매장 선택</span></div><span class="cart-step-separator">—</span><div class="cart-step"><b>3</b><span>예약 정보 확인</span></div><span class="cart-step-separator">—</span><div class="cart-step"><b>4</b><span>예약 완료</span></div></nav>
+<div class="cart-layout">
+<section class="cart-products" aria-label="장바구니 상품">
+<div class="cart-info"><strong>예약 및 매장 수령 안내</strong><p>콘택트렌즈는 온라인 예약 후 선택한 매장에서 결제 및 수령할 수 있습니다.<br>상품별 이벤트 및 할인 조건은 매장 구매 시 적용 여부를 확인해 주세요.</p></div>
+<div id="cart-list">
+<div class="cart-list-head"><h2>담긴 상품 <span id="cart-count">2</span>개</h2><div class="cart-list-tools"><label><input type="checkbox" id="select-all" checked> 전체 선택</label><button type="button" id="delete-selected-top">선택 삭제</button></div></div>
+<article class="cart-item" data-price="19000"><div class="cart-image-wrap"><input class="cart-check" type="checkbox" id="cart-check-1" checked><label for="cart-check-1" aria-label="포그베일 원데이 브라운 선택"></label><img src="img/new_01.png" alt="포그베일 원데이 브라운 렌즈"></div><div class="cart-product-info"><h3>포그베일 원데이 브라운</h3><p>브라운 · 13.0mm · 하루 착용</p><p>도수&nbsp; -2.00</p><p class="cart-price">19,000원</p></div><div class="cart-quantity"><span>수량</span><div class="quantity-control"><button type="button" data-qty="-1" aria-label="수량 줄이기">−</button><output>1</output><button type="button" data-qty="1" aria-label="수량 늘리기">+</button></div><button type="button" class="cart-delete">삭제</button></div></article>
+<article class="cart-item" data-price="30000"><div class="cart-image-wrap"><input class="cart-check" type="checkbox" id="cart-check-2" checked><label for="cart-check-2" aria-label="크림앤스윗 크림그레이 선택"></label><img src="img/new_02.png" alt="크림앤스윗 크림그레이 렌즈"></div><div class="cart-product-info"><h3>크림앤스윗 크림그레이</h3><p>그레이 · 13.4mm · 한 달 착용</p><p>도수&nbsp; -2.00</p><p class="cart-price">30,000원</p></div><div class="cart-quantity"><span>수량</span><div class="quantity-control"><button type="button" data-qty="-1" aria-label="수량 줄이기">−</button><output>1</output><button type="button" data-qty="1" aria-label="수량 늘리기">+</button></div><button type="button" class="cart-delete">삭제</button></div></article>
+</div>
+<div class="cart-empty" id="cart-empty"><p>장바구니에 담긴 상품이 없습니다.</p><a class="cart-action" href="all.html?tab=all">렌즈 둘러보기</a></div>
+<div class="cart-actions"><button class="cart-action" type="button" id="delete-selected">선택 삭제</button><a class="cart-action" href="mypage.html">찜 목록 보기</a><a class="cart-action" href="all.html?tab=all">쇼핑 계속하기</a></div>
+</section>
+<aside class="cart-summary" aria-label="예약 금액 요약"><h2>예약 금액</h2><p class="summary-row"><span>상품 금액</span><strong id="summary-product">49,000원</strong></p><p class="summary-row"><span>쿠폰 할인</span><strong>0원</strong></p><div class="summary-divider"></div><p class="summary-total-label">매장 방문 시 결제 예정 금액</p><p class="summary-total" id="summary-total">49,000원</p><p class="summary-note">최종 결제는 선택한 매장에서 진행됩니다.</p><button class="cart-reserve" type="button" id="reserve-button">전체 상품 예약하기</button></aside>
+</div>
+</main>
+<footer class="site-footer">
+<div class="site-footer-inner">
+<div class="site-footer-main">
+<section class="footer-company" aria-labelledby="footer-company-title">
+<h2 id="footer-company-title">COMPANY INFO</h2>
+<dl class="footer-company-info">
+<div><dt>대표자(성명)</dt><dd>송계진</dd></div><div><dt>개인정보보호책임자</dt><dd>송광섭</dd></div><div><dt>상호(법인명)</dt><dd>(주)렌즈미</dd></div><div><dt>호스팅제공자</dt><dd>(주)비엠아이티</dd></div><div><dt>사업자등록번호</dt><dd>132-86-07546</dd></div><div><dt>사업자 정보확인</dt><dd>통신판매업 신고 2017-경기구리-0159 </dd></div><div><dt>주소</dt><dd>경기도 구리시 아차산로 499(교문동, 중앙하이츠티움)비동 3층 302호</dd></div>
+</dl>
+<p class="footer-notice">콘택트렌즈는 의료기기로 온라인에서 예약 후, 오프라인 예약 매장에서 결제 및 수령 가능합니다..<br>렌즈미 제품과 관련된 모든 디자인, 이미지, 문구, 콘텐츠 등에 대한 저작권은 렌즈미에 있으며,<br>허가 없이 무단 사용, 복제, 도용 시 저작권법에 의거하여 민/형사상의 처벌을 받을 수 있습니다.<br>렌즈미는 의료기사 등에 관한 법률에 따라 온라인 판매가 이루어지지 않습니다.</p>
+<p class="footer-main-phone">렌즈미 본사 대표전화 1577-2160</p>
+<div class="footer-contact"><p>OPEN : AM 10:00 ~ PM 17:00</p><p>LUNCH : PM 12:00 ~ PM 13:00</p><p>SAT/HOLIDAY OFF</p><p>제휴문의 : marketing@lens-me.com</p><p>대표전화 : 1577-2160</p></div>
+</section>
+<section class="footer-social" aria-labelledby="footer-social-title">
+<a class="footer-brand" href="index.html" aria-label="렌즈미 홈">LENS ME</a><h2 id="footer-social-title">SOCIAL MEDIA</h2>
+<div class="footer-social-links"><a href="#" aria-label="Instagram"><img src="img/lnstagram_icon.svg" alt=""></a><a href="#" aria-label="Blog"><img src="img/blog_icon.svg" alt=""></a><a href="#" aria-label="YouTube"><img src="img/youtube_icon.svg" alt=""></a><a href="#" aria-label="Facebook"><img src="img/facebook_icon.svg" alt=""></a><a href="#" aria-label="KakaoTalk"><img src="img/talk_.svg" alt=""></a></div>
+<p class="footer-copyright">Copyright© 렌즈미. All rights reserved</p>
+</section></div>
+<nav class="footer-legal-links" aria-label="관련 정책"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">상품교환안내</a></nav>
+</div></footer>
+<script>
+(() => {
+ const list=document.getElementById('cart-list');
+ const selectAll=document.getElementById('select-all');
+ const empty=document.getElementById('cart-empty');
+ const money=n=>n.toLocaleString('ko-KR')+'원';
+ function items(){return [...list.querySelectorAll('.cart-item')];}
+ function update(){
+  const rows=items(), selected=rows.filter(row=>row.querySelector('.cart-check').checked);
+  const count=rows.length; document.getElementById('cart-count').textContent=count;
+  selectAll.checked=count>0&&selected.length===count; selectAll.indeterminate=selected.length>0&&selected.length<count;
+  let total=0; selected.forEach(row=>total+=Number(row.dataset.price)*Number(row.querySelector('output').textContent));
+  document.getElementById('summary-product').textContent=money(total);document.getElementById('summary-total').textContent=money(total);
+  rows.forEach(row=>row.classList.toggle('is-unselected',!row.querySelector('.cart-check').checked));
+  list.style.display=count?'':'none';empty.classList.toggle('is-visible',!count);
+  document.getElementById('delete-selected').disabled=selected.length===0;
+  document.getElementById('delete-selected-top').disabled=selected.length===0;
+ }
+ function removeRows(rows){rows.forEach(row=>row.remove());update();}
+ selectAll.addEventListener('change',()=>{items().forEach(row=>row.querySelector('.cart-check').checked=selectAll.checked);update();});
+ list.addEventListener('change',e=>{if(e.target.classList.contains('cart-check'))update();});
+ list.addEventListener('click',e=>{
+  const qty=e.target.closest('[data-qty]'); if(qty){const out=qty.parentElement.querySelector('output');out.textContent=Math.max(1,Number(out.textContent)+Number(qty.dataset.qty));update();return;}
+  if(e.target.classList.contains('cart-delete')){removeRows([e.target.closest('.cart-item')]);}
+ });
+ const deleteSelected=()=>removeRows(items().filter(row=>row.querySelector('.cart-check').checked));
+ document.getElementById('delete-selected').addEventListener('click',deleteSelected);
+ document.getElementById('delete-selected-top').addEventListener('click',deleteSelected);
+ document.getElementById('reserve-button').addEventListener('click',()=>{if(!items().some(row=>row.querySelector('.cart-check').checked)){alert('예약할 상품을 선택해 주세요.');return;}alert('장바구니 화면 시안입니다. 매장 선택 및 예약 기능은 다음 단계에서 연결할 예정입니다.');});
+ const menuButton=document.querySelector('.mobile-menu-button'),nav=document.getElementById('primary-navigation');
+ if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menuButton.setAttribute('aria-expanded',String(open));});}
+ update();
+})();
+</script></body></html>

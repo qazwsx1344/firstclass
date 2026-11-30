@@ -1077,6 +1077,10 @@ body {
     height: 40px;
 }
 
+.review-heading .best-new-more {
+    border-width: 2px;
+}
+
 .review-swiper {
     width: 100%;
     margin: 0 auto;

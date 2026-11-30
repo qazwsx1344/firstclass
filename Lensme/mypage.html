@@ -87,7 +87,7 @@
 .mypage-greeting{margin:0 0 5px;color:#333;font-size:17px;font-weight:600}
 .mypage-sub-greeting{margin:0;color:#88818e;font-size:13px}
 .mypage-edit-link{display:inline-flex;min-height:32px;align-items:center;padding:0 13px;border:1px solid #d9d3df;border-radius:20px;color:#666;font-size:12px;text-decoration:none}
-.mypage-benefits{display:grid;grid-template-columns:1fr 1fr}
+.mypage-benefits{display:grid;grid-template-columns:1fr}
 .mypage-benefit{display:flex;min-height:94px;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#444;text-decoration:none}
 .mypage-benefit+ .mypage-benefit{border-left:1px solid #eeeaf1}
 .mypage-benefit span{font-size:13px}
@@ -101,11 +101,22 @@
 .mypage-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
 .mypage-section-heading a{color:#888;font-size:12px;text-decoration:none}
 .mypage-section-heading a span{margin-left:4px;font-size:18px;vertical-align:-1px}
-.mypage-status{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1fr;align-items:center;margin-top:13px;padding:22px 14px;border:1px solid #eee9f3;border-radius:10px;background:#fff}
-.mypage-status a{display:flex;flex-direction:column;align-items:center;gap:7px;color:#555;text-decoration:none}
-.mypage-status strong{font-size:23px;font-weight:500}
-.mypage-status span{font-size:12px;white-space:nowrap}
-.mypage-status i{width:7px;height:7px;justify-self:center;border-top:1px solid #b8b1c0;border-right:1px solid #b8b1c0;transform:rotate(45deg)}
+.mypage-status{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding:22px 14px;border:1px solid #ded9e5;border-radius:12px;background:#fff}
+.mypage-status a{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;gap:7px;color:#77717f;text-decoration:none}
+.mypage-status strong{display:block;width:28px;height:28px;border-radius:50%;background:#f7f5f9;color:#77717f;font-size:0;font-weight:500}
+.mypage-status a:first-child strong{background:#9871d1}
+.mypage-status span{color:#77717f;font-size:12px;font-weight:500;white-space:nowrap}
+.mypage-status a:first-child span{color:#9871d1}
+.mypage-status i{display:none}
+.mypage-recent{box-sizing:border-box;width:min(780px,100%);margin:34px auto 0;padding:20px;border:1px solid #ded9e5;border-radius:12px;background:#fff}
+.mypage-recent-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mypage-recent-heading h2{margin:0;color:#292536;font-size:18px;font-weight:700}
+.mypage-recent-heading a{color:#9871d1;font-size:12px;text-decoration:none}
+.mypage-recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mypage-recent-card{box-sizing:border-box;min-width:0;padding:10px;border:1px solid #ded9e5;border-radius:10px;background:#fff;color:#292536;text-decoration:none}
+.mypage-recent-image{display:flex;width:100%;aspect-ratio:128 / 108;align-items:center;justify-content:center;border-radius:6px;background:#f7f5f9;color:#aaa3b2;font-size:10px}
+.mypage-recent-card strong{display:block;overflow:hidden;margin-top:8px;font-size:12px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
+.mypage-recent-card span{display:block;overflow:hidden;margin-top:4px;color:#77717f;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .mypage-list{overflow:hidden;margin-top:13px;border:1px solid #eee9f3;border-radius:10px;background:#fff}
 .mypage-list a{display:flex;min-height:52px;align-items:center;justify-content:space-between;padding:0 18px;color:#444;font-size:13px;text-decoration:none}
 .mypage-list a+a{border-top:1px solid #f0edf2}
@@ -122,9 +133,11 @@
  .mypage-sub-greeting{font-size:12px}
  .mypage-benefit{min-height:86px}
  .mypage-section{margin-top:28px}
- .mypage-status{padding:19px 7px}
+ .mypage-status{padding:22px 7px}
  .mypage-status span{font-size:10px}
- .mypage-status strong{font-size:20px}
+ .mypage-status strong{width:26px;height:26px}
+ .mypage-recent{margin-top:28px;padding:16px}
+ .mypage-recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .mypage-list a{min-height:50px}
 }
 @media(max-width:390px){.mypage-status{grid-template-columns:1fr 10px 1fr 10px 1fr 10px 1fr;padding-right:4px;padding-left:4px}.mypage-status span{font-size:9px}}
@@ -172,10 +185,6 @@
         <span>사용 가능 쿠폰</span>
         <strong>0<small>장</small></strong>
       </a>
-      <a class="mypage-benefit" href="#">
-        <span>최근 본 상품</span>
-        <strong>0<small>개</small></strong>
-      </a>
     </div>
     <div class="mypage-account-actions">
       <a class="mypage-logout" href="login.html">로그아웃</a>
@@ -193,6 +202,19 @@
       <a href="#"><strong>0</strong><span>구매 대기</span></a>
       <i aria-hidden="true"></i>
       <a href="#"><strong>0</strong><span>구매 완료</span></a>
+    </div>
+  </section>
+
+  <section class="mypage-recent" aria-labelledby="mypage-recent-title">
+    <div class="mypage-recent-heading">
+      <h2 id="mypage-recent-title">최근 본 렌즈</h2>
+      <a href="#">전체보기 →</a>
+    </div>
+    <div class="mypage-recent-grid">
+      <a class="mypage-recent-card" href="#"><div class="mypage-recent-image" aria-hidden="true"></div><strong>렌즈 상품명</strong><span>컬러 · 직경 정보</span></a>
+      <a class="mypage-recent-card" href="#"><div class="mypage-recent-image" aria-hidden="true"></div><strong>렌즈 상품명</strong><span>컬러 · 직경 정보</span></a>
+      <a class="mypage-recent-card" href="#"><div class="mypage-recent-image" aria-hidden="true"></div><strong>렌즈 상품명</strong><span>컬러 · 직경 정보</span></a>
+      <a class="mypage-recent-card" href="#"><div class="mypage-recent-image" aria-hidden="true"></div><strong>렌즈 상품명</strong><span>컬러 · 직경 정보</span></a>
     </div>
   </section>
 

@@ -1003,3 +1003,70 @@
 @media(max-width:680px){
  .franchise-hero > .franchise-inner{width:calc(100% - 40px)!important}
 }
+
+
+/* FINAL: 배너 텍스트와 아래 모든 섹션의 콘텐츠 시작선을 동일하게 맞춤 */
+.franchise-hero{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.franchise-hero .franchise-inner{
+  position:relative!important;
+  z-index:3!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:min(1280px,calc(100% - 144px))!important;
+  max-width:1280px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+}
+.franchise-hero .franchise-inner>.franchise-eyebrow,
+.franchise-hero .franchise-inner>h1,
+.franchise-hero .franchise-inner>.franchise-hero-desc{
+  width:100%!important;
+  max-width:700px!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  text-align:left!important;
+}
+.franchise-hero .franchise-hero-grid{
+  z-index:0!important;
+}
+.franchise-hero::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,.96) 0%,
+    rgba(255,255,255,.88) 34%,
+    rgba(255,255,255,.58) 54%,
+    rgba(255,255,255,.12) 76%,
+    rgba(255,255,255,0) 100%)!important;
+}
+@media(max-width:1000px){
+  .franchise-hero .franchise-inner{
+    width:calc(100% - 64px)!important;
+  }
+  .franchise-hero::before{
+    background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.82) 55%,rgba(255,255,255,.24) 100%)!important;
+  }
+}
+@media(max-width:680px){
+  .franchise-hero .franchise-inner{
+    width:calc(100% - 40px)!important;
+  }
+  .franchise-hero .franchise-inner>.franchise-eyebrow,
+  .franchise-hero .franchise-inner>h1,
+  .franchise-hero .franchise-inner>.franchise-hero-desc{
+    max-width:100%!important;
+  }
+  .franchise-hero::before{
+    background:linear-gradient(90deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 68%,rgba(255,255,255,.4) 100%)!important;
+  }
+}

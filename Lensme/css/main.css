@@ -1077,12 +1077,8 @@ body {
     height: 40px;
 }
 
-.review-write-text {
-    color: #625e6a;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -.02em;
-    cursor: default;
+.review-write-button {
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
 }
 
 .review-swiper {
@@ -1243,10 +1239,6 @@ body {
 
     .review-heading h2 {
         font-size: 25px;
-    }
-
-    .review-write-text {
-        font-size: 14px;
     }
 
     .review-heading .benefits-more {

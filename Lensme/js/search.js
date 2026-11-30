@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeSearch();
     });
     window.addEventListener('resize', syncPosition);
-    window.addEventListener('scroll', syncPosition, { passive: true });
+    // 검색창을 열 때 헤더 아래에 고정하고, 페이지 스크롤에는 위치가 따라 움직이지 않도록 합니다.
 
     const recentList = overlay.querySelector('.recent-search-list');
     const clearButton = overlay.querySelector('.recent-search-clear');

@@ -1095,6 +1095,18 @@ body {
     aspect-ratio: 1 / 1;
     border-radius: 24px;
     object-fit: cover;
+    transition: transform .4s cubic-bezier(.2,.7,.2,1);
+    transform: scale(1);
+    transform-origin: center;
+}
+
+.review-card:hover .review-image,
+.review-card:focus-within .review-image {
+    transform: scale(1.045);
+}
+
+.review-card:active .review-image {
+    transform: scale(1.025);
 }
 
 .review-stars {

@@ -399,8 +399,16 @@ document.addEventListener('DOMContentLoaded',function(){
  const count=document.getElementById('review-count');
  const empty=document.getElementById('review-empty');
  const filters=Array.from(document.querySelectorAll('.review-filter button'));
+ const batchSize=8;
  let rating='all';
- function dateOf(card){const m=(card.querySelector('.review-date')?.textContent||'').match(/\d{4}-\d{2}-\d{2}/);return m?new Date(m[0]).getTime():0}
+ let loadedCount=batchSize;
+ let visibleCards=[];
+ let loading=false;
+ const sentinel=document.createElement('div');
+ sentinel.className='review-scroll-sentinel';
+ sentinel.setAttribute('aria-hidden','true');
+ list.after(sentinel);
+ function dateOf(card){const m=(card.querySelector('.review-date')?.textContent||'').match(/\\d{4}-\\d{2}-\\d{2}/);return m?new Date(m[0]).getTime():0}
  function starsOf(card){return (card.querySelector('.review-stars')?.alt||'').includes('4점')?4:5}
  function getVisible(){
   const q=search.value.trim().toLowerCase();
@@ -413,17 +421,41 @@ document.addEventListener('DOMContentLoaded',function(){
    return dateOf(b)-dateOf(a);
   });
  }
- function render(){
-  const visible=getVisible();
+ function render(reset=true){
+  visibleCards=getVisible();
+  if(reset)loadedCount=batchSize;
+  cards.forEach(card=>{card.hidden=true});
+  visibleCards.slice(0,loadedCount).forEach(card=>{card.hidden=false});
   count.textContent='10,889';
-  cards.forEach(card=>{card.hidden=!visible.includes(card)});
-  empty.style.display=visible.length?'none':'block';
+  empty.style.display=visibleCards.length?'none':'block';
+  sentinel.hidden=loadedCount>=visibleCards.length;
  }
- filters.forEach(button=>button.addEventListener('click',()=>{rating=button.dataset.rating;filters.forEach(b=>b.classList.toggle('is-active',b===button));render()}));
- search.addEventListener('input',render);
- sort.addEventListener('change',render);
+ function loadMore(){
+  if(loading||loadedCount>=visibleCards.length)return;
+  loading=true;
+  loadedCount=Math.min(loadedCount+batchSize,visibleCards.length);
+  visibleCards.slice(0,loadedCount).forEach(card=>{card.hidden=false});
+  sentinel.hidden=loadedCount>=visibleCards.length;
+  loading=false;
+ }
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  rating=button.dataset.rating;
+  filters.forEach(b=>b.classList.toggle('is-active',b===button));
+  render();
+ }));
+ search.addEventListener('input',()=>render());
+ sort.addEventListener('change',()=>render());
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))loadMore();
+  },{rootMargin:'500px 0px'});
+  observer.observe(sentinel);
+ }else{
+  window.addEventListener('scroll',()=>{
+   if(sentinel.getBoundingClientRect().top<window.innerHeight+500)loadMore();
+  },{passive:true});
+ }
  render();
-});
-</script>
+});</script>
 </body>
 </html>

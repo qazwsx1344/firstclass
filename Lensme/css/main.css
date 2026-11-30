@@ -1077,6 +1077,14 @@ body {
     height: 40px;
 }
 
+.review-write-text {
+    color: #625e6a;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    cursor: default;
+}
+
 .review-swiper {
     width: 100%;
     margin: 0 auto;
@@ -1085,7 +1093,6 @@ body {
 
 .review-swiper .swiper-wrapper {
     transition-timing-function: cubic-bezier(.22,.61,.36,1);
-    will-change: transform;
 }
 
 .review-swiper .swiper-slide {
@@ -1124,13 +1131,13 @@ body {
     width: 156px;
     max-width: 74%;
     height: 26px;
-    margin: 28px 0 8px;
+    margin: 22px 0 12px;
     object-fit: contain;
     object-position: left center;
 }
 
 .review-card h3 {
-    margin: 0 0 6px;
+    margin: 0 0 10px;
     overflow: hidden;
     color: #292536;
     font-size: 20px;
@@ -1142,7 +1149,7 @@ body {
 }
 
 .review-copy {
-    margin: 0 0 8px;
+    margin: 0 0 12px;
     overflow: hidden;
     color: #292536;
     font-size: 15px;
@@ -1235,6 +1242,10 @@ body {
 
     .review-heading h2 {
         font-size: 25px;
+    }
+
+    .review-write-text {
+        font-size: 14px;
     }
 
     .review-heading .benefits-more {

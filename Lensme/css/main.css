@@ -1078,7 +1078,29 @@ body {
 }
 
 .review-write-button {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 40px;
+    box-sizing: border-box;
+    color: #292536;
     font-family: "Pretendard Variable", Pretendard, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    background: transparent;
+}
+
+.review-write-button::before {
+    position: absolute;
+    inset: 1px 4px;
+    border: 2px solid #292536;
+    border-radius: 999px;
+    content: "";
+    pointer-events: none;
 }
 
 .review-swiper {

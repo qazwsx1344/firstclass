@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="렌즈미 마이페이지">
+<title>마이페이지 | LENS ME</title>
+<link rel="stylesheet" href="../css/default.css">
+<link rel="stylesheet" href="../font/css/pretendardvariable.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/subpage.css">
+<style>
+.terms-main{width:min(720px,calc(100% - 32px));margin:0 auto;padding:0;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.terms-card{box-sizing:border-box;display:flex;width:100%;flex-direction:column;align-items:stretch;gap:10px;padding:20px;background:#f7f5f9;border-radius:8px}
+.terms-title{margin:0;color:#292536;font-size:18px;font-weight:700;line-height:21px}
+.terms-row{box-sizing:border-box;display:flex;width:100%;min-height:34px;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:400;line-height:17px}
+.terms-row input{appearance:none;box-sizing:border-box;width:18px;height:18px;flex:0 0 18px;margin:0;border:1px solid #aaa3b2;border-radius:3px;background:#fff;cursor:pointer}
+.terms-row input:checked{border-color:#9871d1;background:#9871d1}
+.terms-row input:checked::after{display:block;width:5px;height:9px;margin:2px 5px;border:solid #fff;border-width:0 2px 2px 0;content:"";transform:rotate(45deg)}
+.terms-row input:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+.terms-row label{color:#292536;cursor:pointer}
+.terms-divider{width:100%;height:1px;flex:0 0 1px;background:#ded9e5}
+.terms-preview{box-sizing:border-box;display:flex;width:100%;height:110px;flex-direction:column;gap:2px;overflow:hidden;padding:12px;border:1px solid #ded9e5;border-radius:15px;background:#fff;color:#77717f;font-size:12px;line-height:normal}
+.terms-preview strong{font-size:12px;font-weight:600;line-height:normal}
+.terms-preview p{margin:0;font-size:12px;font-weight:400;line-height:1.5;white-space:normal;word-break:keep-all}
+.terms-preview.privacy{height:90px}
+@media(max-width:600px){
+ .terms-main{width:calc(100% - 32px)}
+ .terms-card{gap:10px;padding:16px;border-radius:8px}
+ .terms-title{font-size:18px}
+ .terms-row{min-height:34px;font-size:14px}
+ .terms-preview{height:110px;padding:12px}
+ .terms-preview.privacy{height:90px}
+}
+.terms-submit{display:flex;width:100%;min-height:56px;align-items:center;justify-content:center;margin-top:10px;border:0;border-radius:8px;background:#9871d1;color:#fff;font:600 16px/1.4 "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.terms-submit:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+@media(max-width:600px){.terms-submit{min-height:54px;font-size:15px}}
+</style>
+
+<style>
+.member-main{box-sizing:border-box;width:min(720px,calc(100% - 32px));margin:0 auto;padding:72px 0 100px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.member-form{display:flex;width:100%;flex-direction:column;align-items:center;gap:16px}
+.member-title{width:min(520px,100%);margin:0 0 2px;color:#292536;font-size:18px;font-weight:700;line-height:1.4;text-align:center}
+#member-signup-form{display:flex;width:100%;flex-direction:column;gap:16px}
+.member-field{box-sizing:border-box;display:flex;width:100%;flex-direction:column;align-items:center;gap:8px;padding-bottom:2px}
+.member-field label{width:min(520px,100%);color:#292536;font-size:14px;font-weight:500;line-height:1.4;text-align:left}
+.member-field label span{color:#88818e;font-weight:400}
+.member-field input{box-sizing:border-box;width:min(520px,100%);height:48px;padding:0 14px;border:1px solid #ded9e5;border-radius:15px;background:#fff;color:#292536;font:400 14px/1.4 "Pretendard Variable",Pretendard,sans-serif;outline:none}
+.member-field input::placeholder{color:#aaa5b0;opacity:1}
+.member-field input:focus{border-color:#9871d1;box-shadow:0 0 0 2px rgba(152,113,209,.12)}
+.member-field input:focus-visible{outline:2px solid #7863a8;outline-offset:2px}
+.member-actions{display:flex;width:min(520px,100%);justify-content:center;gap:12px;margin:12px auto 0}
+.member-action{box-sizing:border-box;display:flex;min-width:180px;min-height:54px;align-items:center;justify-content:center;padding:0 28px;border:1px solid #9871d1;border-radius:999px;background:#fff;color:#9871d1;font:600 15px/1.4 "Pretendard Variable",Pretendard,sans-serif;text-decoration:none;cursor:pointer}
+.member-submit{background:#9871d1;color:#fff}
+.member-action:hover{filter:brightness(.97)}
+.member-action:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+@media(max-width:600px){
+ .member-main{width:calc(100% - 32px);padding:48px 0 72px}
+ #member-signup-form{gap:14px}
+ .member-field input{width:100%;height:48px}
+ .member-actions{gap:8px}
+ .member-action{min-width:0;min-height:50px;flex:1;padding:0 12px;font-size:14px}
+}
+</style>
+<style>
+.account-main{box-sizing:border-box;width:min(960px,calc(100% - 40px));margin:0 auto;padding:76px 0 100px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.account-heading{text-align:center;margin-bottom:38px}.account-eyebrow{margin:0 0 10px;color:#9871d1;font-size:13px;font-weight:700;letter-spacing:.18em}.account-heading h1{margin:0;font-size:32px;letter-spacing:-.04em}.account-heading p{margin:12px 0 0;color:#77717f;font-size:15px}
+.login-panels{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.login-panel{box-sizing:border-box;padding:32px;border:1px solid #e8e3ed;border-radius:20px;background:#fff;box-shadow:0 10px 32px rgba(45,30,70,.045)}
+.login-panel h2{margin:0 0 8px;font-size:21px}.login-panel .panel-desc{margin:0 0 24px;color:#817b88;font-size:14px;line-height:1.6}
+.login-field{display:block;margin:0 0 14px}.login-field span{display:block;margin:0 0 8px;font-size:13px;font-weight:600}.login-field input{box-sizing:border-box;width:100%;height:52px;padding:0 15px;border:1px solid #ded9e5;border-radius:10px;background:#faf9fb;font:400 14px "Pretendard Variable",Pretendard,sans-serif;outline:none}.login-field input:focus{border-color:#9871d1;background:#fff;box-shadow:0 0 0 3px rgba(152,113,209,.12)}
+.login-primary{display:flex;width:100%;height:54px;align-items:center;justify-content:center;margin-top:18px;border:0;border-radius:999px;background:#9871d1;color:#fff;font:600 15px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}
+.login-links{display:flex;justify-content:center;gap:16px;margin-top:18px;color:#77717f;font-size:12px}.login-links a{color:inherit;text-decoration:none}
+.login-divider{height:1px;margin:24px 0;background:#eeeaf1}.login-social{display:grid;grid-template-columns:1fr 1fr;gap:10px}.login-social button{height:46px;border:0;border-radius:999px;font:600 13px "Pretendard Variable",Pretendard,sans-serif}.login-kakao{background:#fee500;color:#191600}.login-naver{background:#03c75a;color:#fff}
+.guest-panel{background:#f8f6fb}.guest-panel .login-primary{background:#292536}
+.account-notice{margin:22px 0 0;padding:15px 18px;border-radius:12px;background:#f7f5f9;color:#77717f;font-size:12px;line-height:1.7}
+@media(max-width:700px){.account-main{width:calc(100% - 32px);padding:52px 0 72px}.account-heading{margin-bottom:26px}.account-heading h1{font-size:27px}.login-panels{grid-template-columns:1fr;gap:16px}.login-panel{padding:24px 20px}.login-links{gap:12px}.account-notice{margin-top:16px}}
+</style><style>.mypage-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mypage-menu a{display:flex;min-height:62px;align-items:center;justify-content:space-between;padding:0 18px;border:1px solid #e8e3ed;border-radius:12px;color:#292536;font-size:14px;text-decoration:none}.mypage-menu a span{color:#9871d1;font-size:22px}@media(max-width:600px){.mypage-menu{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div id="wrap">
+<header class="site-header">
+<div class="header-inner">
+<div class="header-top">
+<div class="header-utility">
+<a class="welcome" href="welcome.html" aria-label="Welcome 혜택 페이지">welcome!</a>
+<a href="#" class="search-open-button" aria-label="검색 열기">검색</a>
+<a href="#">고객센터</a><a href="login.html">로그인/마이페이지</a><a href="#">장바구니</a>
+</div>
+<a class="header-logo" href="index.html" aria-label="렌즈미 홈"><img src="img/logo_new%202.svg" alt="렌즈미"></a>
+<button class="mobile-search-button" type="button" aria-label="검색 열기"><span class="search-icon" aria-hidden="true"></span></button>
+<button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span class="sr-only">메뉴 열기</span></button>
+</div>
+<nav class="primary-navigation" id="primary-navigation" aria-label="주요 메뉴">
+<div class="nav-item"><a href="#" aria-expanded="false">렌즈</a><ul class="nav-submenu"><li><a href="all.html?tab=all">전체</a></li><li><a href="all.html?tab=best">BEST/NEW</a></li><li><a href="all.html?tab=period">주기별</a></li><li><a href="all.html?tab=function">기능별</a></li><li><a href="all.html?tab=series">시리즈별</a></li></ul></div>
+<div class="nav-item nav-highlight"><a href="#" aria-expanded="false">나만의 렌즈 찾기</a><ul class="nav-submenu"><li><a href="finder.html">나만의 렌즈 찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">온라인 전용</a><ul class="nav-submenu"><li><a href="online.html">온라인 전용 렌즈</a></li><li><a href="#">온라인 전용 혜택</a></li></ul></div>
+<div class="nav-item"><a href="store.html" aria-expanded="false">매장찾기</a><ul class="nav-submenu"><li><a href="store.html">매장찾기</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">EVENT</a><ul class="nav-submenu"><li><a href="event.html">쿠폰</a></li><li><a href="#">할인</a></li></ul></div>
+<div class="nav-item"><a href="#" aria-expanded="false">브랜드</a><ul class="nav-submenu"><li><a href="brand.html">렌즈미 소개</a></li><li><a href="#">렌즈미 뉴스</a></li><li><a href="#">Dr. 렌즈미</a></li></ul></div>
+</nav>
+</div>
+</header><main class="account-main">
+<section class="account-heading"><p class="account-eyebrow">LENS ME MY PAGE</p><h1>마이페이지</h1><p>렌즈미 회원 서비스를 한눈에 확인해 보세요.</p></section>
+<section class="login-panel" style="max-width:760px;margin:0 auto">
+<h2>회원 메뉴</h2><p class="panel-desc">로그인 후 이용할 수 있는 마이페이지 화면 예시입니다.</p>
+<div class="mypage-menu"><a href="#">회원정보 수정 <span>›</span></a><a href="#">예약·주문 내역 <span>›</span></a><a href="#">쿠폰함 <span>›</span></a><a href="#">관심 상품 <span>›</span></a></div>
+<a class="login-primary" href="login.html" style="text-decoration:none">로그인 화면으로</a>
+</section><p class="account-notice">현재는 마이페이지 화면 구조만 준비되어 있습니다. 실제 회원별 정보와 예약 내역을 표시하려면 로그인 인증 및 데이터 저장 기능이 연결되어야 합니다.</p>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const form=document.getElementById("member-signup-form");
+ form.addEventListener("submit",function(event){
+  event.preventDefault();
+  const password=document.getElementById("member-password");
+  const confirm=document.getElementById("member-password-confirm");
+  if(password.value!==confirm.value){confirm.setCustomValidity("비밀번호가 일치하지 않습니다.");confirm.reportValidity();confirm.addEventListener("input",()=>confirm.setCustomValidity(""),{once:true});return;}
+  alert("화면 구성 단계입니다. 실제 회원가입 기능은 서버 연결 후 사용할 수 있습니다.");
+ });
+});
+</script>
+<footer class="site-footer">
+            <div class="site-footer-inner">
+                <div class="site-footer-main">
+                    <section class="footer-company" aria-labelledby="footer-company-title">
+                        <h2 id="footer-company-title">COMPANY INFO</h2>
+                        <dl class="footer-company-info">
+                            <div><dt>대표자(성명)</dt><dd>송계진</dd></div>
+                            <div><dt>개인정보보호책임자</dt><dd>송광섭</dd></div>
+                            <div><dt>상호(법인명)</dt><dd>(주)렌즈미</dd></div>
+                            <div><dt>호스팅제공자</dt><dd>(주)비엠아이티</dd></div>
+                            <div><dt>사업자등록번호</dt><dd>132-86-07546</dd></div>
+                            <div><dt>사업자 정보확인</dt><dd>통신판매업 신고 2017-경기구리-0159 </dd></div>
+                            <div><dt>주소</dt><dd>경기도 구리시 아차산로 499(교문동, 중앙하이츠티움)비동 3층 302호</dd></div>
+                        </dl>
+                        <p class="footer-notice">
+                            콘택트렌즈는 의료기기로 온라인에서 예약 후, 오프라인 예약 매장에서 결제 및 수령 가능합니다..<br>
+                            렌즈미 제품과 관련된 모든 디자인, 이미지, 문구, 콘텐츠 등에 대한 저작권은 렌즈미에 있으며,<br>
+                            허가 없이 무단 사용, 복제, 도용 시 저작권법에 의거하여 민/형사상의 처벌을 받을 수 있습니다.<br>
+                            렌즈미는 의료기사 등에 관한 법률에 따라 온라인 판매가 이루어지지 않습니다.
+                        </p>
+                        <p class="footer-main-phone">렌즈미 본사 대표전화 1577-2160</p>
+                        <div class="footer-contact">
+                            <p>OPEN : AM 10:00 ~ PM 17:00</p>
+                            <p>LUNCH : PM 12:00 ~ PM 13:00</p>
+                            <p>SAT/HOLIDAY OFF</p>
+                            <p>제휴문의 : marketing@lens-me.com</p>
+                            <p>대표전화 : 1577-2160</p>
+                        </div>
+                    </section>
+                    <section class="footer-social" aria-labelledby="footer-social-title">
+                        <a class="footer-brand" href="#" aria-label="렌즈미 홈">LENS ME</a>
+                        <h2 id="footer-social-title">SOCIAL MEDIA</h2>
+                        <div class="footer-social-links">
+                            <a href="#" aria-label="Instagram"><img src="img/lnstagram_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Blog"><img src="img/blog_icon.svg" alt=""></a>
+                            <a href="#" aria-label="YouTube"><img src="img/youtube_icon.svg" alt=""></a>
+                            <a href="#" aria-label="Facebook"><img src="img/facebook_icon.svg" alt=""></a>
+                            <a href="#" aria-label="KakaoTalk"><img src="img/talk_.svg" alt=""></a>
+                        </div>
+                        <p class="footer-copyright">Copyright© 렌즈미. All rights reserved</p>
+                    </section>
+                </div>
+                <nav class="footer-legal-links" aria-label="관련 정책">
+                    <a href="#">이용약관</a>
+                    <a href="#">개인정보처리방침</a>
+                    <a href="#">상품교환안내</a>
+                </nav>
+            </div>
+        </footer>
+<aside class="floating-category" aria-label="빠른 메뉴">
+            <a class="floating-category-button" href="#" aria-label="가상피팅">
+                <div class="floating-category-circle">
+                    <img src="img/imagine_icon.svg" alt="">
+                    <span>가상피팅</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="#" aria-label="안경 쇼핑">
+                <div class="floating-category-circle">
+                    <img src="img/Glasses_icon.svg" alt="">
+                    <span>안경쇼핑</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="franchise.html" aria-label="가맹안내">
+                <div class="floating-category-circle">
+                    <img src="img/Shopping_icon.svg" alt="">
+                    <span>가맹안내</span>
+                </div>
+            </a>
+            <a class="floating-category-button" href="#" aria-label="카톡 상담">
+                <div class="floating-category-circle">
+                    <img src="img/Counseling_icon.svg" alt="">
+                    <span>카톡 상담</span>
+                </div>
+            </a>
+        </aside>
+</div>
+<div class="search-overlay" id="site-search" aria-hidden="true">
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <section class="search-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <button class="search-close-button" type="button" aria-label="검색창 닫기" data-search-close><span></span><span></span></button>
+    <div class="search-panel-inner">
+      <form class="search-form" role="search">
+        <label class="sr-only" for="site-search-input">검색어 입력</label>
+        <input id="site-search-input" type="search" placeholder="무엇을 찾고 계신가요?" autocomplete="off">
+        <button class="search-submit" type="submit" aria-label="검색어 입력"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <section class="recent-searches" aria-labelledby="recent-search-title">
+        <div class="recent-search-heading"><h2 id="recent-search-title">최근 검색어</h2><button class="recent-search-clear" type="button" hidden>전체 삭제</button></div>
+        <div class="recent-search-list" aria-live="polite"><p>검색어가 없습니다.</p></div>
+      </section>
+      <section class="popular-searches" aria-labelledby="popular-search-title">
+        <h2 id="popular-search-title">인기 검색어</h2>
+        <div class="popular-search-list">
+          <button type="button">루미문</button><button type="button">크림앤스윗</button><button type="button">글림엣지</button><button type="button">클로아</button><button type="button">미니블</button><button type="button">고윤정렌즈</button><button type="button">클리어</button><button type="button">유스</button><button type="button">악마 원데이</button><button type="button">빅클로링</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+<script src="js/subpage.js" defer></script>
+<script src="js/search.js" defer></script>
+</body>
+</html>

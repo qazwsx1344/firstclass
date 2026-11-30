@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="렌즈미 회원가입 페이지">
+<title>회원가입 | LENS ME</title>
+<link rel="stylesheet" href="../css/default.css">
+<link rel="stylesheet" href="../font/css/pretendardvariable.css">
+<link rel="stylesheet" href="css/main.css">
+<style>
+.signup-page{
+  display:flex;
+  min-height:100vh;
+  flex-direction:column;
+  justify-content:space-between;
+  background:#fff;
+  color:#292536;
+  font-family:"Pretendard Variable",Pretendard,sans-serif;
+}
+.signup-main{
+  width:min(720px,calc(100% - 40px));
+  margin:0 auto;
+  padding:54px 0 70px;
+}
+.signup-heading{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:28px;
+}
+.signup-heading h1{
+  margin:0;
+  color:#292536;
+  font-size:30px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.04em;
+}
+.signup-heading p{
+  margin:0;
+  color:#77717f;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.5;
+}
+.signup-methods{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.signup-methods h2{
+  margin:0;
+  color:#292536;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.4;
+}
+.signup-social{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.signup-button{
+  display:flex;
+  width:100%;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:6px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.4;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  transition:filter .18s ease,transform .18s ease;
+}
+.signup-button:hover{filter:brightness(.97)}
+.signup-button:active{transform:scale(.99)}
+.signup-button:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+.signup-button-kakao{background:#fee500;color:#191600}
+.signup-button-naver{background:#03c75a;color:#fff}
+.signup-button-normal{margin-top:0;background:#9871d1;color:#fff}
+.signup-footer{
+  display:flex;
+  min-height:70px;
+  align-items:center;
+  justify-content:center;
+  padding:18px 20px;
+  background:#f7f5f9;
+  color:#77717f;
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+}
+.signup-footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 18px;
+}
+.signup-footer a{color:inherit;text-decoration:none}
+.signup-footer a:hover{text-decoration:underline}
+@media(max-width:600px){
+  .signup-main{width:calc(100% - 40px);padding:44px 0 56px}
+  .signup-heading{gap:8px;margin-bottom:26px}
+  .signup-heading h1{font-size:27px}
+  .signup-heading p{font-size:14px}
+  .signup-social{grid-template-columns:1fr;gap:10px}
+  .signup-button{min-height:48px}
+  .signup-footer{min-height:64px;font-size:11px}
+  .signup-footer-links{gap:6px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .signup-button{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="signup-page">
+  <main class="signup-main">
+    <section class="signup-heading" aria-labelledby="signup-title">
+      <h1 id="signup-title">회원가입</h1>
+      <p>렌즈미 회원이 되어 다양한 혜택을 만나보세요.</p>
+    </section>
+    <section class="signup-methods" aria-labelledby="signup-method-title">
+      <h2 id="signup-method-title">간편 회원가입</h2>
+      <div class="signup-social">
+        <a class="signup-button signup-button-kakao" href="https://www.lens-me.com/shop/member_intro.php">카카오로 회원가입</a>
+        <a class="signup-button signup-button-naver" href="https://www.lens-me.com/shop/member_intro.php">네이버로 회원가입</a>
+      </div>
+      <a class="signup-button signup-button-normal" href="https://www.lens-me.com/shop/member.php">일반 회원가입</a>
+    </section>
+  </main>
+  <footer class="signup-footer">
+    <nav class="signup-footer-links" aria-label="하단 메뉴">
+      <a href="https://www.lens-me.com/shop/member_intro.php">이용약관</a>
+      <a href="https://www.lens-me.com/shop/member.php">개인정보처리방침</a>
+      <a href="https://www.lens-me.com/">고객센터</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

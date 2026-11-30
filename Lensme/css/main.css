@@ -1093,6 +1093,7 @@ body {
 
 .review-swiper .swiper-wrapper {
     transition-timing-function: cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
 }
 
 .review-swiper .swiper-slide {

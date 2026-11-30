@@ -845,16 +845,15 @@
         const reviewSwiper = new Swiper('.review-swiper', {
             slidesPerView: 5,
             slidesPerGroup: 3,
-            spaceBetween: 30,
-            speed: 520,
+            spaceBetween: 24,
+            speed: 850,
             loop: true,
-            loopAdditionalSlides: 5,
+            loopAdditionalSlides: 10,
             loopPreventsSliding: false,
+            watchSlidesProgress: true,
             grabCursor: true,
-            threshold: 2,
-            longSwipesMs: 180,
-            longSwipesRatio: 0.18,
-            resistanceRatio: 0.8,
+            threshold: 5,
+            resistanceRatio: 0.75,
             touchReleaseOnEdges: false,
             pagination: {
                 el: '.review-pagination',
@@ -862,10 +861,10 @@
                 dynamicBullets: false
             },
             breakpoints: {
-                0: { slidesPerView: 1.65, slidesPerGroup: 3, spaceBetween: 18 },
-                480: { slidesPerView: 2.2, slidesPerGroup: 3, spaceBetween: 20 },
-                768: { slidesPerView: 3.4, slidesPerGroup: 3, spaceBetween: 24 },
-                1200: { slidesPerView: 5, slidesPerGroup: 3, spaceBetween: 30 }
+                0: { slidesPerView: 1.65, slidesPerGroup: 3, spaceBetween: 14 },
+                480: { slidesPerView: 2.2, slidesPerGroup: 3, spaceBetween: 16 },
+                768: { slidesPerView: 3.4, slidesPerGroup: 3, spaceBetween: 20 },
+                1200: { slidesPerView: 5, slidesPerGroup: 3, spaceBetween: 24 }
             }
         });
 

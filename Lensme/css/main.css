@@ -2635,3 +2635,16 @@ body:has(#wrap) .site-header{
 .ar-download-card p{margin:0;font-size:14px;line-height:1.5;color:#666}
 .ar-download-card>a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:24px;background:#6b55a5;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
 @media(max-width:600px){.ar-download-card{padding:18px 12px}.ar-download-qr{width:168px;height:168px}}
+
+
+/* 가상피팅 QR 코드 영역 배경을 흰색으로 통일 */
+.ar-guide-visual:has(.ar-download-card){
+  background:#fff!important;
+}
+.ar-download-card{
+  background:#fff!important;
+  box-shadow:none;
+}
+.ar-download-qr{
+  background:#fff!important;
+}

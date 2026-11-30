@@ -47,6 +47,41 @@
 document.addEventListener('DOMContentLoaded',function(){
  const form=document.getElementById('finder-filter');
  const cards=Array.from(document.querySelectorAll('.finder-product-card'));
+ /* lensme-wishlist-finder */
+ (function(){
+  var KEY='lensmeLikedProducts';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function paint(button,name){
+    var liked=read().indexOf(name)>-1;
+    button.classList.toggle('is-liked',liked);
+    button.setAttribute('aria-pressed',liked?'true':'false');
+    button.setAttribute('aria-label',liked?'찜 취소':'찜하기');
+    var img=button.querySelector('img');
+    if(img)img.src=liked?'img/ant_heart_in.svg':'img/ant_heart_out.svg';
+  }
+  function toggle(button,name){
+    var items=read(),idx=items.indexOf(name);
+    if(idx>-1)items.splice(idx,1);else items.push(name);
+    try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}
+    paint(button,name);
+  }
+  window.LensmeWishlist={paint:paint,toggle:toggle};
+})();
+ cards.forEach(function(card){
+   var imageWrap=card.querySelector('.finder-product-image');
+   var name=(card.querySelector('h4')?.textContent||'').trim();
+   if(!imageWrap||!name)return;
+   imageWrap.insertAdjacentHTML('beforeend',"<button class=\"best-new-heart lensme-wishlist-heart\" type=\"button\" aria-label=\"찜하기\" aria-pressed=\"false\"><img src=\"img/ant_heart_out.svg\" alt=\"\"></button>");
+   window.LensmeWishlist.paint(imageWrap.querySelector('.lensme-wishlist-heart'),name);
+ });
+ document.getElementById('finder-product-list')?.addEventListener('click',function(event){
+   var button=event.target.closest('.lensme-wishlist-heart');
+   if(!button)return;
+   event.preventDefault();event.stopPropagation();
+   var card=button.closest('.finder-product-card');
+   window.LensmeWishlist.toggle(button,(card?.querySelector('h4')?.textContent||'').trim());
+ });
+
  const count=document.getElementById('finder-result-count');
  const empty=document.getElementById('finder-empty');
  if(!form)return;

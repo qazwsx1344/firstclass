@@ -844,19 +844,27 @@
 
         const reviewSwiper = new Swiper('.review-swiper', {
             slidesPerView: 5,
-            slidesPerGroup: 5,
+            slidesPerGroup: 3,
             spaceBetween: 24,
-            speed: 600,
+            speed: 850,
             loop: true,
+            loopAdditionalSlides: 10,
+            loopPreventsSliding: false,
+            watchSlidesProgress: true,
+            grabCursor: true,
+            threshold: 5,
+            resistanceRatio: 0.75,
+            touchReleaseOnEdges: false,
             pagination: {
                 el: '.review-pagination',
-                clickable: true
+                clickable: true,
+                dynamicBullets: false
             },
             breakpoints: {
-                0: { slidesPerView: 1.65, spaceBetween: 14 },
-                480: { slidesPerView: 2.2, spaceBetween: 16 },
-                768: { slidesPerView: 3.4, spaceBetween: 20 },
-                1200: { slidesPerView: 5, spaceBetween: 24 }
+                0: { slidesPerView: 1.65, slidesPerGroup: 3, spaceBetween: 14 },
+                480: { slidesPerView: 2.2, slidesPerGroup: 3, spaceBetween: 16 },
+                768: { slidesPerView: 3.4, slidesPerGroup: 3, spaceBetween: 20 },
+                1200: { slidesPerView: 5, slidesPerGroup: 3, spaceBetween: 24 }
             }
         });
 

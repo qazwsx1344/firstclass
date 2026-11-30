@@ -1083,6 +1083,16 @@ body {
     overflow: hidden;
 }
 
+.review-swiper .swiper-wrapper {
+    transition-timing-function: cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.review-swiper .swiper-slide {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
 .review-card {
     min-width: 0;
     color: #292536;

@@ -36,7 +36,8 @@
 #review-list{transition:opacity .22s ease,transform .22s ease}
 #review-list.is-filtering{opacity:.45;transform:translateY(5px)}
 .review-list-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 18px}
-.review-list-card{min-width:0}
+.review-list-card{min-width:0;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--card-delay,0ms)}
+.review-list-card.is-card-visible{opacity:1;transform:translateY(0)}
 .review-heading-copy{flex:1}
 
 .review-list-card .review-image{display:block;width:100%;aspect-ratio:1/1;border-radius:18px;object-fit:cover;background:#f5f1fa}
@@ -47,7 +48,7 @@
 .review-empty{display:none;padding:90px 20px;color:#8b849b;text-align:center}
 @media(max-width:1024px){.review-list-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}}
 @media(max-width:700px){.review-page{padding:34px 0 70px}.review-page-heading{align-items:flex-start;flex-direction:column;padding-bottom:22px}.review-page-description{font-size:19px}.review-list-card.review-featured-card{grid-column:span 2}.review-list-card.review-featured-card .review-image{aspect-ratio:16/9}.review-write-link{min-width:116px;height:42px}.review-summary{align-items:stretch;flex-direction:column;margin:26px 0 18px}.review-filter{width:100%;max-width:none;flex:0 0 auto}.review-filter button{height:36px;padding:0 4px;font-size:12px}.review-controls{flex-wrap:wrap}.review-search{flex-basis:100%;max-width:none}.review-filter{flex:1}.review-filter button{flex:1;padding:0 10px}.review-select{flex:1;min-width:0}.review-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.review-list-card .review-image{border-radius:13px}.review-list-card .review-stars{width:94px;height:17px;margin:12px 0 7px}.review-list-card h3{font-size:13px}.review-list-card .review-copy{font-size:12px;min-height:37px}.review-list-card .review-date{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.review-write-link,.review-reveal,.review-filter button,#review-list{transition:none}.review-reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.review-write-link,.review-reveal,.review-filter button,#review-list,.review-list-card{transition:none}.review-reveal,.review-list-card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -407,6 +408,18 @@ document.addEventListener('DOMContentLoaded',function(){
  const empty=document.getElementById('review-empty');
  const filters=Array.from(document.querySelectorAll('.review-filter button'));
  const batchSize=8;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let cardObserver=null;
+ if('IntersectionObserver' in window && !reduceMotion){
+  cardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-card-visible');cardObserver.unobserve(entry.target)}
+  }),{threshold:0.12,rootMargin:'0px 0px -25px 0px'});
+ }else{originalCards.forEach(card=>card.classList.add('is-card-visible'))}
+ function observeCards(items){
+  if(!cardObserver){items.forEach(card=>card.classList.add('is-card-visible'));return;}
+  items.forEach((card,index)=>{card.style.setProperty('--card-delay',(index%5)*75+'ms');cardObserver.observe(card)});
+ }
+ observeCards(originalCards);
  const revealItems=Array.from(document.querySelectorAll('.review-reveal'));
  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -456,6 +469,7 @@ document.addEventListener('DOMContentLoaded',function(){
    copyIndex++;
   }
   list.appendChild(fragment);
+  observeCards(Array.from(fragment.childNodes).filter(node=>node.nodeType===1));
   applyFilters();
   loading=false;
  }

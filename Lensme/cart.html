@@ -182,4 +182,28 @@
  if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menuButton.setAttribute('aria-expanded',String(open));});}
  update();
 })();
-</script></body></html>
+</script><div class="search-overlay" id="site-search" aria-hidden="true">
+  <div class="search-overlay-backdrop" data-search-close></div>
+  <section class="search-panel" role="dialog" aria-modal="true" aria-label="통합 검색">
+    <button class="search-close-button" type="button" aria-label="검색창 닫기" data-search-close><span></span><span></span></button>
+    <div class="search-panel-inner">
+      <form class="search-form" role="search">
+        <label class="sr-only" for="site-search-input">검색어 입력</label>
+        <input id="site-search-input" type="search" placeholder="무엇을 찾고 계신가요?" autocomplete="off">
+        <button class="search-submit" type="submit" aria-label="검색어 입력"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <section class="recent-searches" aria-labelledby="recent-search-title">
+        <div class="recent-search-heading"><h2 id="recent-search-title">최근 검색어</h2><button class="recent-search-clear" type="button" hidden>전체 삭제</button></div>
+        <div class="recent-search-list" aria-live="polite"><p>검색어가 없습니다.</p></div>
+      </section>
+      <section class="popular-searches" aria-labelledby="popular-search-title">
+        <h2 id="popular-search-title">인기 검색어</h2>
+        <div class="popular-search-list">
+          <button type="button">루미문</button><button type="button">크림앤스윗</button><button type="button">글림엣지</button><button type="button">클로아</button><button type="button">미니블</button><button type="button">고윤정렌즈</button><button type="button">클리어</button><button type="button">유스</button><button type="button">악마 원데이</button><button type="button">빅클로링</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+<script src="js/search.js" defer></script>
+</body></html>

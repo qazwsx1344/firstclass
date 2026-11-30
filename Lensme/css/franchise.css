@@ -842,3 +842,72 @@
  .franchise-cost-placeholder-copy{padding:18px}
  .franchise-cost-placeholder-copy strong{font-size:18px}
 }
+
+
+/* 요청 반영: 비용 안내 박스는 이미지 단독으로 표시 */
+.franchise-cost-placeholder{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:0!important;
+  height:300px!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  border-radius:18px!important;
+}
+.franchise-cost-placeholder>img{
+  display:block!important;
+  position:static!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+.franchise-cost-placeholder-copy{display:none!important}
+
+/* 가맹안내 메인 배너: 바깥 여백 없이 이미지가 영역을 채우도록 */
+.franchise-hero{
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.franchise-hero-grid{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+}
+.franchise-hero-image{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+}
+.franchise-hero-image img{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+}
+@media(max-width:680px){
+  .franchise-cost-placeholder{height:240px!important}
+}

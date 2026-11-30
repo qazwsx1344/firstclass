@@ -129,48 +129,6 @@
 }
 @media(max-width:390px){.mypage-status{grid-template-columns:1fr 10px 1fr 10px 1fr 10px 1fr;padding-right:4px;padding-left:4px}.mypage-status span{font-size:9px}}
 </style>
-
-<style>
-.mypage-main{box-sizing:border-box;width:min(1120px,calc(100% - 48px));margin:0 auto;padding:64px 0 96px;color:#302b36;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.mypage-title-row{margin-bottom:28px}.mypage-kicker{margin:0 0 8px;color:#9871d1;font-size:11px;font-weight:700;letter-spacing:.2em}.mypage-title-row h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.05em}.mypage-title-row>div>p:last-child{margin:9px 0 0;color:#8a8490;font-size:13px}
-.mypage-dashboard{display:grid;grid-template-columns:248px minmax(0,1fr);gap:38px;align-items:start}
-.mypage-sidebar{border-top:2px solid #342e3b;background:#faf9fb}
-.mypage-user-card{padding:25px 20px 22px;border-bottom:1px solid #eae6ed;text-align:center}
-.mypage-avatar{display:grid;width:54px;height:54px;place-items:center;margin:0 auto 13px;border-radius:50%;background:#eee8f5;color:#8d6bc0;font-size:14px;font-weight:700;letter-spacing:.04em}
-.mypage-user-greeting{margin:0;font-size:16px;font-weight:650}.mypage-user-caption{margin:6px 0 16px;color:#928b98;font-size:11px}
-.mypage-profile-edit{display:inline-flex;gap:10px;align-items:center;padding:7px 13px;border:1px solid #ddd7e3;border-radius:3px;color:#696270;font-size:11px;text-decoration:none}
-.mypage-side-nav{padding:20px 18px 15px}.mypage-side-nav>p{margin:0 0 10px;color:#a29ba7;font-size:10px;font-weight:700;letter-spacing:.13em}
-.mypage-side-nav button{display:flex;width:100%;min-height:42px;align-items:center;justify-content:space-between;padding:0 5px;border:0;border-bottom:1px solid #efedf1;background:transparent;color:#625c68;font:400 13px "Pretendard Variable",Pretendard,sans-serif;text-align:left;cursor:pointer}
-.mypage-side-nav button span{color:#aaa2b0;font-size:18px}.mypage-side-nav button.is-current{color:#8d6bc0;font-weight:650}.mypage-side-nav button.is-current span{color:#8d6bc0}
-.mypage-side-actions{display:flex;justify-content:center;gap:17px;padding:14px 10px 20px}.mypage-side-actions a,.mypage-side-actions button{padding:0;border:0;background:transparent;color:#9a949e;font:400 10px "Pretendard Variable",Pretendard,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.mypage-content{min-width:0}.mypage-reservation{padding:24px 25px 17px;background:#f7f5f9}
-.mypage-content-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:19px}.mypage-content-heading>div>span{display:block;margin-bottom:6px;color:#a39ba9;font-size:9px;font-weight:700;letter-spacing:.15em}.mypage-content-heading h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.03em}.mypage-content-heading>button{padding:4px 0;border:0;background:transparent;color:#817a87;font:400 11px "Pretendard Variable",Pretendard,sans-serif;cursor:pointer}.mypage-content-heading>button b{margin-left:5px;color:#9871d1}
-.mypage-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.mypage-status-grid button{display:flex;min-height:78px;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #e9e4ed;background:#fff;color:#77717d;cursor:pointer;transition:border-color .18s,background .18s}
-.mypage-status-grid button strong{font-size:22px;font-weight:600}.mypage-status-grid button span{font-size:11px}.mypage-status-grid button.is-selected{border-color:#9871d1;background:#fdfbff;color:#8d6bc0}
-.mypage-status-message{margin:12px 0 0;color:#99929e;font-size:10px;text-align:right}
-.mypage-content-section{margin-top:34px}.mypage-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mypage-shortcuts button{display:flex;min-height:105px;align-items:center;gap:10px;padding:15px 12px;border:1px solid #eae6ed;background:#fff;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s}
-.mypage-shortcuts button:hover{border-color:#bda7d8;transform:translateY(-2px)}
-.mypage-shortcut-icon{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border-radius:50%;background:#f2eef6;color:#9871d1;font-size:9px;font-weight:700}
-.mypage-shortcuts button>span:nth-child(2){display:flex;min-width:0;flex-direction:column;gap:6px}.mypage-shortcuts strong{color:#49434f;font-size:12px;font-weight:650}.mypage-shortcuts small{color:#a19aa5;font-size:9px;line-height:1.4}.mypage-shortcuts button>b{margin-left:auto;color:#aaa2b0;font-size:15px;font-weight:400}
-.mypage-detail-panel{display:flex;min-height:210px;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;border:1px solid #eae6ed;text-align:center}
-.mypage-empty-mark{display:grid;width:36px;height:36px;place-items:center;margin-bottom:13px;border:1px solid #e7e0ed;border-radius:50%;color:#9871d1;font-family:Georgia,serif;font-size:17px}
-.mypage-detail-panel>strong{color:#514b57;font-size:13px;font-weight:600}.mypage-detail-panel>p{margin:8px 0 15px;color:#99929e;font-size:11px;line-height:1.6}
-.mypage-detail-panel>a{display:inline-flex;gap:8px;align-items:center;padding:9px 15px;border:1px solid #d9d1e1;color:#76628f;font-size:11px;text-decoration:none}
-.mypage-note{margin:25px 0 0;color:#aaa3ad;font-size:10px;line-height:1.6}
-@media(max-width:760px){
- .mypage-main{width:calc(100% - 32px);padding:45px 0 70px}.mypage-title-row{margin-bottom:21px}.mypage-title-row h1{font-size:26px}
- .mypage-dashboard{grid-template-columns:1fr;gap:24px}.mypage-sidebar{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);align-items:stretch}
- .mypage-user-card{display:flex;flex-direction:column;justify-content:center;padding:17px 10px;border-right:1px solid #eae6ed;border-bottom:0}
- .mypage-avatar{width:43px;height:43px;margin-bottom:9px}.mypage-user-greeting{font-size:14px}.mypage-user-caption{font-size:10px}
- .mypage-side-nav{padding:15px 14px 8px}.mypage-side-nav button{min-height:35px;font-size:11px}
- .mypage-side-actions{grid-column:1/-1;justify-content:flex-end;padding:10px 14px 13px;border-top:1px solid #eae6ed}
- .mypage-reservation{padding:19px 14px 14px}.mypage-content-heading h2{font-size:16px}.mypage-status-grid{gap:5px}.mypage-status-grid button{min-height:70px}.mypage-status-grid button strong{font-size:19px}.mypage-status-grid button span{font-size:10px}
- .mypage-content-section{margin-top:27px}.mypage-shortcuts{grid-template-columns:1fr}.mypage-shortcuts button{min-height:72px;padding:12px 14px}.mypage-shortcuts small{font-size:10px}
-}
-@media(max-width:380px){.mypage-sidebar{grid-template-columns:1fr}.mypage-user-card{border-right:0;border-bottom:1px solid #eae6ed}.mypage-side-nav{padding:12px 16px 6px}.mypage-side-nav button{min-height:32px}}
-</style>
 </head>
 <body>
 <div id="wrap">
@@ -196,95 +154,67 @@
 </nav>
 </div>
 </header><main class="mypage-main">
-  <div class="mypage-title-row"><div><p class="mypage-kicker">LENS ME</p><h1>마이페이지</h1><p>나의 렌즈미 이용 정보를 확인해 보세요.</p></div></div>
-  <div class="mypage-dashboard">
-    <aside class="mypage-sidebar">
-      <section class="mypage-user-card">
-        <div class="mypage-avatar" aria-hidden="true">ME</div>
-        <p class="mypage-user-greeting">반가워요!</p>
-        <p class="mypage-user-caption">렌즈미와 함께하는 일상</p>
-        <a href="#" class="mypage-profile-edit" data-panel="회원정보 수정">회원정보 수정 <span>↗</span></a>
-      </section>
-      <nav class="mypage-side-nav" aria-label="마이페이지 메뉴">
-        <p>MY MENU</p>
-        <button type="button" class="is-current" data-panel="예약 내역">예약 내역 <span>›</span></button>
-        <button type="button" data-panel="최근 본 상품">최근 본 상품 <span>›</span></button>
-        <button type="button" data-panel="관심 매장">관심 매장 <span>›</span></button>
-        <button type="button" data-panel="문의 내역">문의 내역 <span>›</span></button>
-      </nav>
-      <div class="mypage-side-actions">
-        <a href="login.html">로그아웃</a>
-        <button type="button" id="mypage-withdraw">회원탈퇴</button>
-      </div>
-    </aside>
-
-    <div class="mypage-content">
-      <section class="mypage-reservation">
-        <div class="mypage-content-heading"><div><span>MY RESERVATION</span><h2>예약 현황</h2></div><button type="button" data-panel="예약 내역">전체보기 <b>↗</b></button></div>
-        <div class="mypage-status-grid" aria-label="예약 상태별 내역">
-          <button type="button" class="is-selected" data-status="예약 신청"><strong>0</strong><span>예약 신청</span></button>
-          <button type="button" data-status="상품 준비"><strong>0</strong><span>상품 준비</span></button>
-          <button type="button" data-status="구매 대기"><strong>0</strong><span>구매 대기</span></button>
-          <button type="button" data-status="구매 완료"><strong>0</strong><span>구매 완료</span></button>
-        </div>
-        <p class="mypage-status-message" aria-live="polite">예약 신청 내역이 없습니다.</p>
-      </section>
-
-      <section class="mypage-content-section">
-        <div class="mypage-content-heading"><div><span>MY SHOPPING</span><h2>나의 쇼핑 정보</h2></div></div>
-        <div class="mypage-shortcuts">
-          <button type="button" data-panel="예약 내역"><span class="mypage-shortcut-icon">01</span><span><strong>예약 내역</strong><small>예약한 상품과 진행 상태</small></span><b>↗</b></button>
-          <button type="button" data-panel="최근 본 상품"><span class="mypage-shortcut-icon">02</span><span><strong>최근 본 상품</strong><small>최근 살펴본 렌즈 모아보기</small></span><b>↗</b></button>
-          <button type="button" data-panel="관심 매장"><span class="mypage-shortcut-icon">03</span><span><strong>관심 매장</strong><small>자주 찾는 매장 확인</small></span><b>↗</b></button>
-        </div>
-      </section>
-
-      <section class="mypage-content-section">
-        <div class="mypage-content-heading"><div><span>MY ACTIVITY</span><h2 id="mypage-detail-title">예약 내역</h2></div></div>
-        <div class="mypage-detail-panel" id="mypage-detail-panel" aria-live="polite">
-          <div class="mypage-empty-mark">L</div>
-          <strong>아직 예약 내역이 없어요.</strong>
-          <p>렌즈를 둘러보고 원하는 상품을 예약해 보세요.</p>
-          <a href="all.html?tab=all">렌즈 둘러보기 <span>→</span></a>
-        </div>
-      </section>
-    </div>
+  <div class="mypage-page-heading">
+    <h1>마이페이지</h1>
+    <p>렌즈미 이용 내역과 회원 정보를 확인할 수 있습니다.</p>
   </div>
-  <p class="mypage-note">현재는 화면 구성 단계이며, 실제 회원 정보와 예약 내역은 계정 및 데이터 기능 연결 후 표시됩니다.</p>
+
+  <section class="mypage-profile" aria-label="회원 정보 및 혜택">
+    <div class="mypage-profile-top">
+      <div>
+        <p class="mypage-greeting">회원님, 반갑습니다.</p>
+        <p class="mypage-sub-greeting">오늘도 렌즈미와 함께해 주세요.</p>
+      </div>
+      <a class="mypage-edit-link" href="#">회원정보 수정</a>
+    </div>
+    <div class="mypage-benefits">
+      <a class="mypage-benefit" href="#">
+        <span>사용 가능 쿠폰</span>
+        <strong>0<small>장</small></strong>
+      </a>
+      <a class="mypage-benefit" href="#">
+        <span>최근 본 상품</span>
+        <strong>0<small>개</small></strong>
+      </a>
+    </div>
+    <div class="mypage-account-actions">
+      <a class="mypage-logout" href="login.html">로그아웃</a>
+      <button class="mypage-withdraw" type="button" id="mypage-withdraw">회원탈퇴</button>
+    </div>
+  </section>
+
+  <section class="mypage-section">
+    <div class="mypage-section-heading"><h2>최근 1개월 예약 내역</h2><a href="#">전체보기 <span>›</span></a></div>
+    <div class="mypage-status">
+      <a href="#"><strong>0</strong><span>예약 신청</span></a>
+      <i aria-hidden="true"></i>
+      <a href="#"><strong>0</strong><span>상품 준비</span></a>
+      <i aria-hidden="true"></i>
+      <a href="#"><strong>0</strong><span>구매 대기</span></a>
+      <i aria-hidden="true"></i>
+      <a href="#"><strong>0</strong><span>구매 완료</span></a>
+    </div>
+  </section>
+
+  <section class="mypage-section">
+    <h2>나의 쇼핑 정보</h2>
+    <div class="mypage-list">
+      <a href="#"><span>최근 본 상품</span><b>›</b></a>
+      <a href="#"><span>예약 내역</span><b>›</b></a>
+      <a href="#"><span>관심 매장</span><b>›</b></a>
+    </div>
+  </section>
+
+  <section class="mypage-section">
+    <h2>고객센터</h2>
+    <div class="mypage-list">
+      <a href="#"><span>문의하기</span><b>›</b></a>
+      <a href="#"><span>교환·환불 안내</span><b>›</b></a>
+      <a href="#"><span>이용 안내</span><b>›</b></a>
+    </div>
+  </section>
+  <p class="mypage-notice">현재 화면은 디자인 시안입니다. 실제 쿠폰 수량과 예약 내역, 회원정보는 로그인 및 회원 데이터 기능 연결 후 표시됩니다.</p>
 </main>
-<script>
-(function(){
-  const detailTitle=document.getElementById("mypage-detail-title");
-  const detailPanel=document.getElementById("mypage-detail-panel");
-  const sideButtons=document.querySelectorAll(".mypage-side-nav button");
-  const panelCopy={
-    "예약 내역":["아직 예약 내역이 없어요.","렌즈를 둘러보고 원하는 상품을 예약해 보세요.","렌즈 둘러보기","all.html?tab=all"],
-    "최근 본 상품":["최근 본 상품이 없습니다.","관심 있는 렌즈를 살펴보면 이곳에서 다시 확인할 수 있어요.","렌즈 둘러보기","all.html?tab=all"],
-    "관심 매장":["등록된 관심 매장이 없습니다.","자주 방문하는 매장을 찾아보세요.","매장 찾기","store.html"],
-    "문의 내역":["문의 내역이 없습니다.","궁금한 점이 있다면 고객센터를 이용해 주세요.","고객센터 보기","index.html"]
-  };
-  function showPanel(name){
-    const item=panelCopy[name]||["회원정보 기능을 준비하고 있어요.","실제 회원 계정 기능 연결 후 이용할 수 있습니다.","로그인 페이지","login.html"];
-    detailTitle.textContent=name;
-    detailPanel.innerHTML='<div class="mypage-empty-mark">L</div><strong>'+item[0]+'</strong><p>'+item[1]+'</p><a href="'+item[3]+'">'+item[2]+' <span>→</span></a>';
-    sideButtons.forEach(button=>button.classList.toggle("is-current",button.dataset.panel===name));
-  }
-  document.querySelectorAll("[data-panel]").forEach(button=>button.addEventListener("click",function(event){
-    if(this.tagName==="A") event.preventDefault();
-    showPanel(this.dataset.panel);
-    if(window.matchMedia("(max-width:760px)").matches) detailPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
-  }));
-  document.querySelectorAll("[data-status]").forEach(button=>button.addEventListener("click",function(){
-    document.querySelectorAll("[data-status]").forEach(item=>item.classList.remove("is-selected"));
-    this.classList.add("is-selected");
-    document.querySelector(".mypage-status-message").textContent=this.dataset.status+" 내역이 없습니다.";
-    showPanel("예약 내역");
-  }));
-  document.getElementById("mypage-withdraw").addEventListener("click",function(){
-    alert("회원탈퇴 기능은 실제 회원 계정 시스템 연결 후 이용할 수 있습니다.");
-  });
-})();
-</script>
 <script>
 document.getElementById("mypage-withdraw")?.addEventListener("click", function () {
   alert("회원탈퇴 기능은 실제 회원 계정 시스템 연결 후 이용할 수 있습니다.");

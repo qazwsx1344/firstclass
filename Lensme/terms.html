@@ -3,46 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="렌즈미 회원가입 페이지">
+<meta name="description" content="렌즈미 회원가입 약관동의 페이지">
 <title>약관동의 | LENS ME</title>
 <link rel="stylesheet" href="../css/default.css">
 <link rel="stylesheet" href="../font/css/pretendardvariable.css">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/subpage.css">
 <style>
-.signup-main{width:min(720px,calc(100% - 40px));min-height:440px;margin:0 auto;padding:96px 0 110px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.signup-methods{display:flex;flex-direction:column;gap:16px}
-.signup-methods h2{margin:0;color:#292536;font-size:18px;font-weight:700;line-height:1.4}
-.signup-social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.signup-button{display:flex;width:100%;min-height:62px;align-items:center;justify-content:center;border:0;border-radius:8px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none;cursor:pointer;transition:filter .18s ease,transform .18s ease}
-.signup-button:hover{filter:brightness(.97)}
-.signup-button:active{transform:scale(.99)}
-.signup-button:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
-.signup-button-kakao{background:#fee500;color:#191600}
-.signup-button-naver{background:#03c75a;color:#fff}
-.signup-button-normal{background:#9871d1;color:#fff}
-.signup-button-login{border:1px solid #9871d1;background:#fff;color:#9871d1}
+.terms-main{width:min(720px,calc(100% - 32px));margin:0 auto;padding:0;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.terms-card{box-sizing:border-box;display:flex;width:100%;flex-direction:column;align-items:stretch;gap:10px;padding:20px;background:#f7f5f9;border-radius:8px}
+.terms-title{margin:0;color:#292536;font-size:18px;font-weight:700;line-height:21px}
+.terms-row{box-sizing:border-box;display:flex;width:100%;min-height:34px;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:400;line-height:17px}
+.terms-row input{appearance:none;box-sizing:border-box;width:18px;height:18px;flex:0 0 18px;margin:0;border:1px solid #aaa3b2;border-radius:3px;background:#fff;cursor:pointer}
+.terms-row input:checked{border-color:#9871d1;background:#9871d1}
+.terms-row input:checked::after{display:block;width:5px;height:9px;margin:2px 5px;border:solid #fff;border-width:0 2px 2px 0;content:"";transform:rotate(45deg)}
+.terms-row input:focus-visible{outline:2px solid #7863a8;outline-offset:3px}
+.terms-row label{color:#292536;cursor:pointer}
+.terms-divider{width:100%;height:1px;flex:0 0 1px;background:#ded9e5}
+.terms-preview{box-sizing:border-box;display:flex;width:100%;height:110px;flex-direction:column;gap:2px;overflow:hidden;padding:12px;border:1px solid #ded9e5;border-radius:15px;background:#fff;color:#77717f;font-size:12px;line-height:normal}
+.terms-preview strong{font-size:12px;font-weight:600;line-height:normal}
+.terms-preview p{margin:0;font-size:12px;font-weight:400;line-height:1.5;white-space:normal;word-break:keep-all}
+.terms-preview.privacy{height:90px}
 @media(max-width:600px){
- .signup-main{width:calc(100% - 40px);min-height:400px;padding:64px 0 80px}
- .signup-heading{gap:8px;margin-bottom:32px}
- .signup-heading h1{font-size:30px}
- .signup-social{grid-template-columns:1fr;gap:12px}
- .signup-button{min-height:58px;font-size:15px}
+ .terms-main{width:calc(100% - 32px)}
+ .terms-card{gap:10px;padding:16px;border-radius:8px}
+ .terms-title{font-size:18px}
+ .terms-row{min-height:34px;font-size:14px}
+ .terms-preview{height:110px;padding:12px}
+ .terms-preview.privacy{height:90px}
 }
-@media(prefers-reduced-motion:reduce){.signup-button{transition:none}}
-</style>
-.terms-main{width:min(720px,calc(100% - 40px));margin:0 auto;padding:72px 0 90px;color:#292536;font-family:"Pretendard Variable",Pretendard,sans-serif}
-.terms-card{box-sizing:border-box;width:100%;padding:28px 20px 30px;background:#f7f5f9;border-radius:4px}
-.terms-title{margin:0 0 20px;font-size:20px;font-weight:700;line-height:1.4}
-.terms-row{display:flex;min-height:34px;align-items:center;gap:10px;font-size:15px;font-weight:500}
-.terms-row input{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#9871d1;cursor:pointer}
-.terms-divider{height:1px;margin:12px 0 14px;background:#ded9e5}
-.terms-preview{box-sizing:border-box;min-height:110px;margin:8px 0 12px;padding:18px 16px;background:#fff;color:#77717f}
-.terms-preview strong{display:block;margin-bottom:10px;font-size:14px;font-weight:600}
-.terms-preview p{margin:0;font-size:13px;line-height:1.7}
-.terms-preview.privacy{min-height:90px;margin-bottom:0}
-.terms-row label{cursor:pointer}
-@media(max-width:600px){.terms-main{width:calc(100% - 32px);padding:48px 0 64px}.terms-card{padding:22px 16px}.terms-title{font-size:18px;margin-bottom:16px}.terms-row{font-size:14px;gap:9px}.terms-preview{min-height:100px;padding:15px 13px}.terms-preview.privacy{min-height:86px}}
 </style>
 </head>
 <body>

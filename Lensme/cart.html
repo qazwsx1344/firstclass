@@ -25,6 +25,71 @@
 
 /* Rounded cart UI */
 .cart-item{border-radius:16px}.cart-info,.cart-steps,.cart-summary,.cart-empty{border-radius:14px}.quantity-control{border-radius:9px}.cart-image-wrap label{border-radius:6px}.cart-action,.cart-reserve{border-radius:10px}
+
+/* 전체 가독성과 섹션 크기 조정 */
+.cart-page{width:min(1280px,calc(100% - 48px));padding-top:38px}
+.cart-heading{margin-bottom:30px}
+.cart-heading h1{font-size:34px}
+.cart-heading p{font-size:16px}
+.cart-steps{padding:22px;margin-bottom:32px}
+.cart-step{font-size:14px;gap:10px}
+.cart-step b{width:28px;height:28px;font-size:14px}
+.cart-layout{grid-template-columns:minmax(0,1fr) 370px;gap:28px}
+.cart-info{padding:20px;margin-bottom:22px}
+.cart-info strong{font-size:16px}
+.cart-info p{font-size:14px}
+.cart-list-head h2,.cart-summary h2{font-size:20px}
+.cart-list-tools{font-size:14px}
+.cart-item{grid-template-columns:170px minmax(0,1fr) 100px;gap:22px;padding:22px;margin-bottom:16px}
+.cart-image-wrap{width:170px;height:170px}
+.cart-product-info h3{font-size:18px}
+.cart-product-info p{font-size:14px}
+.cart-product-info .cart-price{font-size:17px}
+.cart-quantity>span{font-size:13px}
+.quantity-control button{width:32px;height:36px;font-size:18px}
+.quantity-control output{font-size:15px;min-width:26px}
+.cart-delete{font-size:13px}
+.cart-actions{gap:12px;margin-top:22px}
+.cart-action{min-height:46px;padding:0 20px;font-size:14px}
+.cart-summary{padding:24px}
+.summary-row{font-size:15px;margin-bottom:17px}
+.summary-total-label{font-size:14px}
+.summary-total{font-size:28px}
+.summary-note{font-size:13px}
+.cart-reserve{min-height:52px;font-size:16px}
+@media(max-width:900px){
+ .cart-page{width:min(100% - 36px,760px)}
+ .cart-layout{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .cart-page{width:calc(100% - 32px);padding-top:28px}
+ .cart-heading h1{font-size:28px}
+ .cart-heading p{font-size:14px}
+ .cart-steps{padding:16px 10px}
+ .cart-step{font-size:11px}
+ .cart-step b{width:25px;height:25px;font-size:12px}
+ .cart-info{padding:15px}
+ .cart-info strong{font-size:14px}
+ .cart-info p{font-size:12px}
+ .cart-list-head h2,.cart-summary h2{font-size:18px}
+ .cart-list-tools{font-size:12px}
+ .cart-item{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px}
+ .cart-image-wrap{width:112px;height:126px}
+ .cart-product-info h3{font-size:15px}
+ .cart-product-info p{font-size:12px}
+ .cart-product-info .cart-price{font-size:15px}
+ .cart-quantity>span{display:none}
+ .quantity-control button{width:28px;height:31px;font-size:16px}
+ .quantity-control output{font-size:13px}
+ .cart-delete{font-size:12px}
+ .cart-action{min-height:42px;font-size:12px}
+ .cart-summary{padding:19px}
+ .summary-row{font-size:13px}
+ .summary-total-label{font-size:12px}
+ .summary-total{font-size:24px}
+ .summary-note{font-size:11px}
+ .cart-reserve{min-height:48px;font-size:14px}
+}
 </style></head><body>
 <header class="site-header">
 <div class="header-inner">

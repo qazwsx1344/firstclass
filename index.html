@@ -1,33 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>이유민 클래스</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#faf9fc;color:#292631;font-family:Arial,'Noto Sans KR',sans-serif;padding:52px 6vw}
-h1{font-size:32px;margin:0 0 34px;font-weight:700}
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));gap:24px}
-.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #29263112;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 32px #29263120}
-.thumb{aspect-ratio:16/9;overflow:hidden;background:#f5eefa}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover}
-.card-body{padding:20px 22px}
-.card-title{font-size:19px;font-weight:700;margin:0 0 7px}
-.card-desc{font-size:13px;color:#777481;margin:0}
-.link-list{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
-.link-list a{color:#69627b;font-size:14px;text-decoration:none;border-bottom:1px solid #d8d3e4;padding-bottom:3px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이유민 클래스</title>
 </head>
 <body>
-<h1>Portfolio</h1>
-<main class="projects">
-<a class="card" href="https://qazwsx1344.github.io/firstclass/Lensme/">
-<div class="thumb"><img alt="렌즈미 리뉴얼 썸네일" src="data:image/webp;base64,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"></div>
-<div class="card-body"><p class="card-title">렌즈미 리뉴얼 사이트</p><p class="card-desc">브랜드 웹사이트 리뉴얼</p></div>
-</a>
-</main>
-<div class="link-list"><a href="PD-L9350/">PD-L9350 제품 상세페이지</a></div>
+    <h1>Hello Github!</h1>
+    <a href="https://qazwsx1344.github.io/firstclass/Lensme/">렌즈미 리뉴얼 사이트</a>
+    <a href="PD-L9350/">PD-L9350 제품 상세페이지</a>
+    <a href="포트폴리오.pdf">포트폴리오 PDF</a>
 </body>
 </html>

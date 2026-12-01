@@ -1,143 +1,38 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="이유민 UI/UX 디자이너 포트폴리오">
-<title>YUMIN. | UI/UX DESIGNER</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f5f1eb;--ink:#292725;--muted:#9b9188;--wine:#702238;--line:#d9d0c6;--block:#e9e1d8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","Noto Sans KR",sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:calc(100% - 144px);max-width:1296px;margin:0 auto}
-header{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:18px;font-weight:800;letter-spacing:-.06em;color:var(--wine)}
-nav.top{display:flex;gap:36px;font-size:10px}
-nav.top a:hover{color:var(--wine)}
-.role{font-size:9px;color:var(--muted)}
-.hero{height:570px;padding-top:76px;display:flex;flex-direction:column}
-.pill,.tag{display:inline-block;width:max-content;padding:6px 10px;border-radius:30px;background:#ebe3da;color:var(--wine);font-size:9px;line-height:1;font-weight:500}
-.hero-image{margin-top:22px;width:100px;height:350px;background:var(--block)}
-.hero-foot{margin-top:auto;margin-bottom:24px;display:flex;align-items:center;gap:12px;font-size:9px;color:var(--muted)}
-.hero-foot a{color:var(--wine);font-weight:600;margin-left:0}
-.intro{border-bottom:1px solid var(--line);padding:54px 0 58px;display:grid;grid-template-columns:28% 72%;align-items:start}
-.intro-side .sub{font-size:9px;color:var(--muted);margin-top:12px}
-.intro-copy{padding-top:2px}
-.intro-copy p{font-size:21px;font-weight:700;line-height:1.55;letter-spacing:-.045em;margin:0}
-.intro-copy p strong{color:var(--wine)}
-.intro-copy small{display:block;font-size:11px;color:var(--muted);margin-top:10px}
-.works{padding:54px 0 64px}
-.works-head{position:relative;margin-bottom:22px;height:90px}
-.works-head .tag{display:block}
-.works-head h2{font-size:38px;line-height:1;margin:18px 0 0;letter-spacing:-.08em}
-.works-head .view{position:absolute;left:27px;top:58px;font-size:9px;color:var(--wine)}
-.grid{display:grid;grid-template-columns:1.55fr 1fr;column-gap:24px;row-gap:28px;align-items:start}
-.project:nth-child(3){grid-column:1;grid-row:2}
-.project:nth-child(4){grid-column:2;grid-row:2}
-.thumb{height:380px;background:var(--block);display:flex;align-items:center;justify-content:center;color:#8e847b;font-size:10px}
-.project:nth-child(2) .thumb{height:275px}
-.project:nth-child(3) .thumb{height:275px}
-.project:nth-child(4) .thumb{height:380px}
-.project-title{display:flex;align-items:baseline;gap:4px;margin-top:12px}
-.project-title b{font-size:16px;letter-spacing:-.035em}
-.project-title span{font-size:8px;color:var(--wine)}
-.project-desc{font-size:10px;color:var(--muted);margin:9px 0 0}
-.approach{background:var(--wine);color:white;margin:0 0 52px;padding:28px 0 52px;min-height:294px}
-.approach .tag{background:#eee3dc}
-.approach h2{font-size:36px;letter-spacing:-.055em;margin:28px 0 22px}
-.steps{display:flex;gap:12px}
-.step{width:42px;height:64px;background:rgba(255,255,255,.09);padding:9px 8px;font-size:9px}
-.step b{display:block;font-weight:600}
-.step span{display:block;margin-top:8px;font-size:8px;color:#ead9dc}
-.about-skills{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding:0 0 54px}
-.about-skills h3{font-size:25px;line-height:1.3;letter-spacing:-.05em;margin:16px 0 8px}
-.about-skills p{font-size:10px;color:var(--muted);line-height:1.65;margin:0}
-.about-skills .skills-title{font-size:14px;margin:16px 0 12px;letter-spacing:-.02em}
-.contact{background:var(--block);min-height:310px;padding:52px 0 38px}
-.contact h2{font-size:43px;line-height:1.3;letter-spacing:-.055em;color:var(--wine);margin:28px 0 14px}
-.contact p{font-size:11px;margin:0 0 12px}
-.contact small{font-size:8px;color:var(--muted)}
-footer{padding:28px 0 32px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-footer small{font-size:9px;color:var(--muted)}
-.resource-links{display:flex;gap:20px;flex-wrap:wrap;font-size:10px}
-.resource-links a{color:var(--wine);border-bottom:1px solid var(--line);padding-bottom:3px}
-@media(max-width:760px){
- .wrap{width:calc(100% - 40px)}
- header{height:64px}.logo{font-size:16px}nav.top{gap:14px;font-size:8px}.role{display:none}
- .hero{height:440px;padding-top:48px}.hero-image{width:72px;height:250px}
- .intro{grid-template-columns:1fr;gap:24px;padding:42px 0}
- .intro-copy p{font-size:17px}
- .works{padding:44px 0}.works-head{height:80px}.works-head h2{font-size:32px}
- .grid{grid-template-columns:1fr;row-gap:28px}
- .project:nth-child(n){grid-column:auto;grid-row:auto}
- .thumb,.project:nth-child(n) .thumb{height:58vw;max-height:340px;min-height:210px}
- .approach{min-height:245px;padding:25px 0 38px;margin-bottom:42px}
- .approach h2{font-size:27px}
- .about-skills{grid-template-columns:1fr;gap:34px;padding-bottom:42px}
- .contact{min-height:250px;padding:36px 22px}
- .contact h2{font-size:32px}
- footer{align-items:flex-start;flex-direction:column}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; }
+    body { line-height: 0; }
+    .page-image { position: relative; width: 100%; margin: 0; padding: 0; }
+    .page-image img { display: block; width: 100%; height: auto; }
+    .hotspot { position: absolute; display: block; z-index: 1; background: transparent; }
+    .lensme-link { left: 78.5%; top: 80%; width: 20.5%; height: 29%; }
+    .hanil-link { left: 30.5%; top: 57.5%; width: 25.5%; height: 33%; }
+    .pdf-link { left: 38%; top: 48.5%; width: 20%; height: 15%; }
+  </style>
 </head>
 <body>
-<header class="wrap">
-<a class="logo" href="#top">YUMIN.</a>
-<nav class="top" aria-label="Main navigation">
-<a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a>
-</nav>
-<span class="role">UI/UX DESIGNER · 2026</span>
-</header>
-<main id="top">
-<section class="hero wrap">
-<span class="pill">PORTFOLIO 2026 / UI·UX DESIGN</span>
-<div class="hero-image" aria-label="메인 비주얼 영역"></div>
-<div class="hero-foot"><span>이유민 · UI/UX DESIGNER</span><a href="#intro">XLL TO EXPLORE ↓</a></div>
-</section>
-<section class="intro wrap" id="intro">
-<div class="intro-side"><span class="tag">01 / INTRO</span><div class="sub">A LITTLE ABOUT ME</div></div>
-<div class="intro-copy">
-<p>좋은 디자인은 보기 좋은 화면을 넘어,</p>
-<p><strong>사용자의 행동과 선택을 자연스럽게 만드는 경험이라고 생각합니다.</strong></p>
-<small>관찰하고 질문하며, 복잡한 문제를 이해하기 쉬운 경험으로 바꾸는 과정을 좋아합니다.</small>
-</div>
-</section>
-<section class="works wrap" id="works">
-<div class="works-head"><span class="tag">02 /</span><h2>S</h2><a class="view" href="#resources">VIEW ALL ↗</a></div>
-<div class="grid">
-<article class="project"><a href="https://qazwsx1344.github.io/firstclass/Lensme/" target="_blank" rel="noopener"><div class="thumb">PROJECT THUMBNAIL 01</div><div class="project-title"><b>01 / LENS ME</b><span>UI/UX · WEB</span></div><p class="project-desc">렌즈 쇼핑 경험을 개선한 웹사이트 리디자인</p></a></article>
-<article class="project"><a href="https://qazwsx1344.github.io/firstclass/PD-L9350/" target="_blank" rel="noopener"><div class="thumb">PROJECT THUMBNAIL 02</div><div class="project-title"><b>02 / PROJECT 02</b><span>UI/UX · WEB</span></div><p class="project-desc">서비스의 핵심 흐름을 재구성한 UI/UX 프로젝트</p></a></article>
-<article class="project"><a href="#resources"><div class="thumb">PROJECT THUMBNAIL 03</div><div class="project-title"><b>03 / PROJECT 03</b><span>UI/UX · WEB</span></div><p class="project-desc">사용자 관점에서 정보 구조를 설계한 프로젝트</p></a></article>
-<article class="project"><a href="#resources"><div class="thumb">PROJECT THUMBNAIL 04</div><div class="project-title"><b>04 / PROJECT 04</b><span>UI/UX · WEB</span></div><p class="project-desc">브랜드 경험을 디지털 화면으로 확장한 프로젝트</p></a></article>
-</div>
-</section>
-<section class="approach" id="process"><div class="wrap">
-<span class="tag">03 / DESIGN APPROACH</span>
-<h2>Think first. Design with purpose.</h2>
-<div class="steps"><div class="step"><b>01</b><span>사람</span></div><div class="step"><b>02</b><span>맥락</span></div></div>
-</div></section>
-<section class="about-skills wrap" id="about">
-<div><span class="tag">04 / ABOUT</span><h3>Curious by nature,<br>designer by choice.</h3><p>디자인을 통해 문제를 발견하고 더 나은 경험을 만드는 과정에 집중합니다.</p></div>
-<div><span class="tag">05 / SKILLS</span><h3 class="skills-title">TOOLS &amp; CAPABILITIES</h3><p>Figma · UI Design · UX Research<br>Wireframing · Prototyping<br>HTML · CSS · JavaScript</p></div>
-</section>
-<section class="contact wrap" id="contact">
-<span class="tag">06 / CONTACT</span>
-<h2>LET’S MAKE<br>SOMETHING MEANINGFUL.</h2>
-<p>새로운 경험을 함께 만들어갈 기회를 기다립니다.</p>
-<small>EMAIL　·　your-email@example.com　 © 2026 YUMIN</small>
-</section>
-</main>
-<footer class="wrap" id="resources">
-<small>© 2026 YUMIN</small>
-<nav class="resource-links" aria-label="배포된 사이트 링크">
-<a href="https://qazwsx1344.github.io/firstclass/Lensme/" target="_blank" rel="noopener">렌즈미 리뉴얼 사이트 ↗</a>
-<a href="https://qazwsx1344.github.io/firstclass/PD-L9350/" target="_blank" rel="noopener">PD-L9350 상세페이지 ↗</a>
-</nav>
-</footer>
+  <main>
+    <section class="page-image"><img src="./Portfolio/img/01.jpg" alt=""></section>
+    <section class="page-image"><img src="./Portfolio/img/02.jpg" alt=""></section>
+    <section class="page-image"><img src="./Portfolio/img/03.jpg" alt=""></section>
+    <section class="page-image">
+      <img src="./Portfolio/img/04.jpg" alt="">
+      <a class="hotspot lensme-link" href="https://qazwsx1344.github.io/firstclass/Lensme/" aria-label="렌즈미 바로가기"></a>
+    </section>
+    <section class="page-image">
+      <img src="./Portfolio/img/05.jpg" alt="">
+      <a class="hotspot hanil-link" href="https://qazwsx1344.github.io/firstclass/PD-L9350/" aria-label="한일전자 바로가기"></a>
+    </section>
+    <section class="page-image">
+      <img src="./Portfolio/img/06.jpg" alt="">
+      <a class="hotspot pdf-link" href="./Portfolio/img/portfolio_compressed.pdf" target="_blank" rel="noopener" aria-label="개인 포트폴리오 PDF 새 창으로 열기"></a>
+    </section>
+  </main>
 </body>
 </html>
